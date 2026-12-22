@@ -1,0 +1,96 @@
+/* 6 to 7 Club · Shop the line */
+.s67-shop__grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:20px}
+.s67-shop__grid>*{min-width:0}
+
+.s67-card{background:var(--card-bg);border-radius:var(--r-md);padding:24px;position:relative;display:flex;flex-direction:column;overflow:hidden;transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+.s67-card:hover{transform:translateY(-6px)}
+.s67-card__info{display:flex;flex-direction:column;flex:0 0 auto}
+.s67 .s67-card__title{font-size:22px;letter-spacing:-.01em}
+.s67-card__title a{color:inherit}
+.s67 .s67-card__sub{font-size:14px;line-height:1.5;color:var(--ink-2);margin:4px 0 16px}
+.s67-card__hint{font-weight:600;color:var(--cyan)}
+.s67 .s67-card__gift{font-family:Fredoka,sans-serif;font-weight:600;font-size:17px;color:var(--grape);display:flex;align-items:center;gap:8px;margin:0 0 16px}
+.s67-card__row{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.s67-card__row form{margin:0}
+.s67-price{font-weight:800;font-size:18px}
+.s67-price s{font-weight:500;color:var(--ink-2);font-size:14px;margin-right:6px}
+
+/* photo area */
+.s67-card__art{display:block;border-radius:12px;position:relative;flex:1;min-height:240px;margin-bottom:20px;overflow:hidden;background:var(--art-bg)}
+.s67-card__ph{position:absolute;inset:0;background:center/cover no-repeat;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.s67-card:hover .s67-card__ph{transform:scale(1.05)}
+
+/* layouts */
+.s67-card--feature{grid-row:span 2}
+.s67-card--feature .s67-card__art{min-height:520px}
+.s67 .s67-card--feature .s67-card__title{font-size:32px}
+.s67 .s67-card--feature .s67-card__sub{font-size:16px}
+.s67-card--wide{grid-column:span 2;flex-direction:row;gap:24px;align-items:stretch}
+.s67-card--wide .s67-card__art{flex:0 0 46%;margin:0}
+.s67-card--wide .s67-card__info{flex:1;padding:8px 0}
+.s67 .s67-card--wide .s67-card__title{font-size:26px}
+.s67-card--wide .s67-card__row{padding-top:16px}
+
+/* add button */
+.s67 .s67-add{width:48px;height:48px;border-radius:50%;background:var(--lime);color:var(--ink);box-shadow:0 3px 0 var(--ink);display:grid;place-items:center;font-size:24px;font-weight:600;line-height:1;transition:transform .2s,background .2s}
+.s67 .s67-add:hover{transform:rotate(90deg) translateY(-1px);box-shadow:0 4px 0 var(--ink)}
+.s67 .s67-add.is-done{background:var(--ink);color:var(--lime);transform:none}
+.s67 .s67-add[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+
+/* dip: black & white until the water rises */
+.is-dip{cursor:pointer}
+.is-dip .s67-card__ph--b{opacity:0;clip-path:inset(100% 0 0 0);transition:clip-path 1.6s cubic-bezier(.45,.05,.3,1),transform .6s cubic-bezier(.2,.8,.2,1),opacity 0s 1.6s}
+.is-dip.is-wet .s67-card__ph--b{opacity:1;clip-path:inset(0 0 0 0);transition:clip-path 1.6s cubic-bezier(.45,.05,.3,1),transform .6s cubic-bezier(.2,.8,.2,1),opacity 0s 0s}
+.s67-card__water{position:absolute;left:-10%;width:120%;height:22px;bottom:-11px;z-index:2;pointer-events:none;opacity:0;transition:bottom 1.6s cubic-bezier(.45,.05,.3,1),opacity .3s}
+.is-dip.is-wet .s67-card__water{bottom:calc(100% - 11px);opacity:1;animation:s67-wl-hide 1.7s forwards}
+.s67-card__water svg{width:100%;height:100%;animation:s67-wave 1.4s linear infinite}
+@keyframes s67-wl-hide{0%,80%{opacity:1}100%{opacity:0}}
+@keyframes s67-wave{to{transform:translateX(-12.5%)}}
+
+/* swap: second photo pops in (the loofah lands on Sploosh like a hat) */
+.is-swap .s67-card__ph{transition:opacity .6s ease,transform .8s cubic-bezier(.3,1.3,.5,1)}
+.is-swap .s67-card__ph--b{opacity:0;transform:translateY(14%) scale(.96);background-size:contain;background-color:var(--art-bg)}
+.s67-card:hover .is-swap .s67-card__ph--a{opacity:0;transform:scale(1.1)}
+.s67-card:hover .is-swap .s67-card__ph--b{opacity:1;transform:translateY(0) scale(1)}
+
+/* rolling eyes */
+.s67-eyes{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .15s}
+.s67-card:hover .s67-eyes{opacity:1}
+.s67-eyes__roll{transform-box:view-box}
+.s67-card:hover .s67-eyes__roll{animation:s67-eyeroll 1.6s ease-in-out infinite}
+.s67-card:hover .s67-eyes__slide{animation:s67-eyeslide 1.6s ease-in-out infinite}
+@keyframes s67-eyeroll{
+  0%,100%{transform:translate(calc(var(--a) * -1),0)}
+  20%{transform:translate(calc(var(--a) * -.6),calc(var(--a) * -.8))}
+  40%{transform:translate(calc(var(--a) * .6),calc(var(--a) * -.8))}
+  55%{transform:translate(var(--a),0)}
+  75%{transform:translate(0,calc(var(--a) * .9))}
+}
+@keyframes s67-eyeslide{0%,100%{transform:translateX(0)}45%,55%{transform:translateX(var(--s))}}
+
+/* bubbles */
+.s67-fly{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden;border-radius:inherit}
+.s67-fly i{position:absolute;left:var(--x);bottom:-40px;width:var(--s);height:var(--s);border-radius:50%;opacity:0;
+  background:radial-gradient(circle at 32% 30%,#fff 0 12%,rgba(255,255,255,.55) 13% 36%,rgba(255,255,255,.12) 62%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
+.s67-card:hover .s67-fly i{animation:s67-fly var(--d) cubic-bezier(.3,.6,.5,1) var(--dl) infinite}
+@keyframes s67-fly{0%{opacity:0;transform:translate(0,0) scale(.4)}12%{opacity:1}50%{transform:translate(var(--dx),-55%) scale(1)}100%{opacity:0;transform:translate(calc(var(--dx) * -1),-480px) scale(1.15)}}
+.is-swap .s67-fly i{bottom:30%}
+.s67-card:hover .is-swap .s67-fly i{animation-name:s67-suds}
+@keyframes s67-suds{0%{opacity:0;transform:translate(0,0) scale(.3)}15%{opacity:1}100%{opacity:0;transform:translate(calc(var(--dx) * 4),-260px) scale(1.2)}}
+
+/* toast */
+.s67-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);visibility:hidden;background:#2B1A45;color:#fff;padding:12px 18px 12px 12px;border-radius:999px;display:flex;align-items:center;gap:12px;font-family:Poppins,sans-serif;font-weight:600;font-size:15px;z-index:9999;transition:transform .45s cubic-bezier(.3,1.5,.5,1),visibility 0s .45s}
+.s67-toast.is-on{transform:translate(-50%,0);visibility:visible;transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.s67-toast__face{width:38px;height:38px;border-radius:50%;background:#8093DC;display:grid;place-items:center}
+
+@media (max-width:1020px){
+  .s67-shop__grid{grid-template-columns:1fr 1fr}
+  .s67-card--feature{grid-column:span 2;grid-row:auto}
+  .s67-card--feature .s67-card__art{min-height:340px}
+}
+@media (max-width:640px){
+  .s67-shop__grid{grid-template-columns:1fr}
+  .s67-card--feature,.s67-card--wide{grid-column:auto}
+  .s67-card--wide{flex-direction:column}
+  .s67-card--wide .s67-card__art{flex-basis:auto;min-height:280px}
+}

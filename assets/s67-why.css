@@ -1,0 +1,15 @@
+/* 6 to 7 Club · Why badges */
+.s67-why{text-align:center}
+.s67 .s67-why__title{font-size:clamp(28px,3vw,40px)}
+.s67 .s67-why__badges{display:flex;justify-content:center;flex-wrap:wrap;gap:28px 36px;margin:40px 0 0;padding:0;list-style:none}
+.s67-badge{width:150px;height:150px;margin:0}
+.s67-badge svg{width:100%;height:100%;overflow:visible}
+.s67-badge__txt{font-family:Poppins,sans-serif;font-weight:800;font-size:10.5px;letter-spacing:1.6px;fill:#2B1A45}
+.s67-badge__ring{transform-origin:70px 70px;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.s67-badge:hover .s67-badge__ring{transform:rotate(360deg)}
+.s67-badge__ic{transform-origin:70px 70px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.s67-badge:hover .s67-badge__ic{transform:scale(1.1) rotate(-6deg)}
+@media (max-width:640px){
+  .s67-badge{width:110px;height:110px}
+  .s67 .s67-why__badges{gap:18px 14px}
+}

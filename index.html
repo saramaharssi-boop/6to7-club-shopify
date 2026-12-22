@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6 to 7 Club · Shopify sections preview</title>
+<style>
+  /* Stand-in for the Be Yours header + body. Only here so the preview looks like a store page. */
+  body{margin:0;background:#fff;font-family:Poppins,system-ui,sans-serif;color:#000}
+  .pv-announce{background:#7CFF3A;font-weight:600;font-size:13px;text-align:center;padding:10px 16px}
+  .pv-header{position:sticky;top:0;z-index:50;border-bottom:1px solid #E7E2EA;background:rgba(255,255,255,.95);backdrop-filter:blur(12px)}
+  .pv-nav{max-width:1240px;margin:0 auto;padding:0 24px;height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .pv-nav img{height:54px;width:auto}
+  .pv-menu{display:flex;gap:6px;font-weight:600;font-size:15px}
+  .pv-menu a{padding:10px 14px;border-radius:999px;color:inherit;text-decoration:none}
+  .pv-menu a:hover{background:#EEF0FB}
+  .pv-cart{position:relative;width:44px;height:44px;display:grid;place-items:center}
+  .pv-cart [data-cart-count]{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:#70D44B;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 4px;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+  .pv-cart [data-cart-count].on{transform:scale(1)}
+  .pv-tag{position:fixed;right:14px;bottom:14px;z-index:9000;background:#2B1A45;color:#fff;font:600 12px/1.3 Poppins,system-ui,sans-serif;padding:8px 12px;border-radius:10px;opacity:.85}
+  .pv-foot{margin-top:120px;padding:48px 24px;text-align:center;font-size:14px;color:#5B4D72;border-top:1px dashed #ECE6F3}
+  @media (max-width:1020px){.pv-menu{display:none}}
+</style>
+</head>
+<body>
+  <div class="pv-announce">Sploosh is here: shampoo + body wash in one</div>
+  <header class="pv-header">
+    <div class="pv-nav">
+      <a href="/"><img src="./preview/logo.svg" alt="6 to 7 Club"></a>
+      <nav class="pv-menu"><a href="#">Shop</a><a href="#">Meet the Gang</a><a href="#">What’s inside</a><a href="#">About us</a><a href="#">FAQ</a></nav>
+      <span class="pv-cart" aria-label="Cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-cart-count>0</span></span>
+    </div>
+  </header>
+  <main>
+
+<!-- section: s67-hero-art -->
+<link rel="stylesheet" href="./assets/s67-home3.css">
+<script src="./assets/s67-bubbles.js" defer></script><section class="s67v3 v3-hero" style="--focal:100% 50%">
+  <img class="v3-hero__art" src="./assets/s67-v3-hero.jpg" alt="Two Sploosh bottles on lime and purple stands, with bubbles" width="1920" height="798" fetchpriority="high">
+  <div class="v3-hero__copy">
+    <h1>The Head to Toe hero</h1><p class="v3-hero__sub">Shampoo + Body Wash
+in one bottle.</p><a class="v3-hero__btn" href="#shop">Shop Sploosh <span aria-hidden="true">→</span></a></div>
+</section>
+
+
+<!-- section: s67-product-grid -->
+<link rel="stylesheet" href="./assets/s67-home3.css">
+<section id="shop" class="s67v3 v3-shop v3-pad">
+  <div class="v3-wrap">
+    <div class="v3-shop__head">
+      <h2 class="v3-h2">Shop Sploosh’s line</h2><a class="v3-shop__all" href="/collections/all">Shop all →</a></div>
+    <div class="v3-shop__grid"><article class="v3-card" data-block="b0">
+          <a class="v3-card__media" href="/products/sploosh" style="--bg:#E4E3E8;--fit:cover;--zoom:1" aria-label="Sploosh"><img src="./assets/s67-v3-card-sploosh-grey.jpg" alt="" loading="lazy"></a>
+          <h3><a href="/products/sploosh">Sploosh</a></h3><p class="v3-card__text">The head-to-toe hero. One pump does hair and body.</p><p class="v3-card__price">AED 59</p>
+        </article><article class="v3-card" data-block="b1">
+          <a class="v3-card__media" href="/products/bubbloo-bath-book" style="--bg:#E8E9ED;--fit:contain;--zoom:0.96" aria-label="Bubbloo’s Bubble Surprise"><img src="./assets/s67-v3-card-book-grey.jpg" alt="" loading="lazy"></a>
+          <h3><a href="/products/bubbloo-bath-book">Bubbloo’s Bubble Surprise</a></h3><p class="v3-card__text">Black and white, until it gets wet.</p><p class="v3-card__price">AED 45</p>
+        </article><article class="v3-card" data-block="b2">
+          <a class="v3-card__media" href="/products/the-loofah" style="--bg:#E4E3E8;--fit:cover;--zoom:1" aria-label="The Loofah"><img src="./assets/s67-v3-card-loofah-grey.jpg" alt="" loading="lazy"></a>
+          <h3><a href="/products/the-loofah">The Loofah</a></h3><p class="v3-card__text">Soft scrub for little backs</p><p class="v3-card__price">AED 25</p>
+        </article><article class="v3-card" data-block="b3">
+          <a class="v3-card__media" href="/products/launch-bundle" style="--bg:#E4E3E8;--fit:cover;--zoom:1" aria-label="The Launch Bundle"><img src="./assets/s67-v3-card-bundle.jpg" alt="" loading="lazy"></a>
+          <h3><a href="/products/launch-bundle">The Launch Bundle</a></h3><p class="v3-card__text">Soft scrub for little backs</p><p class="v3-card__price"><s>AED 129</s>AED 109</p>
+        </article></div>
+  </div>
+</section>
+
+
+<!-- section: s67-image-band -->
+<link rel="stylesheet" href="./assets/s67-home3.css">
+<script src="./assets/s67-bubbles.js" defer></script><section class="s67v3 v3-band v3-band--wave" style="--bg:#BDB6EE;--h:788;--w:100%;--x:0%;--y:-11.2%;--mobile-focal:50% 30%">
+  <div class="v3-band__frame">
+    <div class="v3-band__photo">
+      <img src="./assets/s67-v3-kid.jpg" alt="A child winking and hugging a bottle of Sploosh" loading="lazy"></div></div><img class="v3-band__wave" src="./assets/s67-v3-wave.svg" alt="" aria-hidden="true"></section>
+
+
+<!-- section: s67-why-faces -->
+<link rel="stylesheet" href="./assets/s67-home3.css">
+<section class="s67v3 v3-why v3-pad">
+  <h2 class="v3-h2">Why 6 to 7, though?</h2>
+  <div class="v3-wrap v3-why__row"><div class="v3-why__item" data-block="b0">
+        <img src="./assets/s67-v3-why-fragrance.svg" alt="" width="330" height="312" loading="lazy">
+        <div>
+          <h3>Fragrance free</h3><p>No added scent.</p></div>
+      </div><div class="v3-why__item" data-block="b1">
+        <img src="./assets/s67-v3-why-hairbody.svg" alt="" width="330" height="312" loading="lazy">
+        <div>
+          <h3>Hair + body</h3><p>One pump does both.</p></div>
+      </div><div class="v3-why__item" data-block="b2">
+        <img src="./assets/s67-v3-why-ingredient.svg" alt="" width="330" height="312" loading="lazy">
+        <div>
+          <h3>Every ingredient explained</h3><p>One pump does both.</p></div>
+      </div><div class="v3-why__item" data-block="b3">
+        <img src="./assets/s67-v3-why-uae.svg" alt="" width="330" height="312" loading="lazy">
+        <div>
+          <h3>Across the UAE</h3><p>Delivered to your door.</p></div>
+      </div></div>
+</section>
+
+
+<!-- section: s67-divider -->
+<link rel="stylesheet" href="./assets/s67-home3.css">
+<div class="s67v3 v3-divider" role="separator">
+  <img class="v3-divider__line" src="./assets/s67-v3-divider-line.svg" alt="">
+  <img class="v3-divider__star" src="./assets/s67-v3-divider-star.svg" alt="">
+  <img class="v3-divider__line" src="./assets/s67-v3-divider-line.svg" alt="">
+</div>
+
+
+<!-- section: s67-ingredient-row -->
+<link rel="stylesheet" href="./assets/s67-home3.css">
+<script src="./assets/s67-ingredients-fan.js" defer></script>
+<section id="inside" class="s67v3 v3-ing v3-pad" data-s67-fan>
+  <div class="v3-ing__pin">
+  <h2 class="v3-h2">One ingredient, one job</h2>
+  <div class="v3-wrap v3-ing__row"><div class="v3-ing__card s67-ing" style="--bg:#E4E6FA;--pill:#8093DC" data-block="b0">
+        <p class="v3-ing__name">Gentle cleansers</p>
+        <img src="./assets/s67-v3-ing-cleansers.png" alt="Gentle cleansers" width="224" height="336" loading="lazy">
+        <span class="v3-ing__pill">Cleans</span>
+      </div><div class="v3-ing__card s67-ing" style="--bg:#D9F2F1;--pill:#00A9C2" data-block="b1">
+        <p class="v3-ing__name">Glycerin</p>
+        <img src="./assets/s67-v3-ing-glycerin.png" alt="Glycerin" width="224" height="336" loading="lazy">
+        <span class="v3-ing__pill">Moisturises</span>
+      </div><div class="v3-ing__card s67-ing" style="--bg:#E2F5D6;--pill:#4FB52B" data-block="b2">
+        <p class="v3-ing__name">Aloe vera</p>
+        <img src="./assets/s67-v3-ing-aloe.png" alt="Aloe vera" width="224" height="336" loading="lazy">
+        <span class="v3-ing__pill">Soothes</span>
+      </div><div class="v3-ing__card s67-ing" style="--bg:#F6EBDD;--pill:#E0873A" data-block="b3">
+        <p class="v3-ing__name">Oat extract</p>
+        <img src="./assets/s67-v3-ing-oat.png" alt="Oat extract" width="224" height="336" loading="lazy">
+        <span class="v3-ing__pill">Calms</span>
+      </div><div class="v3-ing__card s67-ing" style="--bg:#FBE3E8;--pill:#D9658C" data-block="b4">
+        <p class="v3-ing__name">Panthenol</p>
+        <img src="./assets/s67-v3-ing-panthenol.png" alt="Panthenol" width="224" height="336" loading="lazy">
+        <span class="v3-ing__pill">Softens</span>
+      </div></div>
+  </div>
+</section>
+
+
+<!-- section: s67-image-band -->
+<link rel="stylesheet" href="./assets/s67-home3.css">
+<script src="./assets/s67-bubbles.js" defer></script><section class="s67v3 v3-band v3-band--fixed" style="--bg:#BDB6EE;--h:900;--w:115.2%;--x:-7.6%;--y:-32.8%;--mobile-focal:50% 60%">
+  <div class="v3-band__frame">
+    <div class="v3-band__photo">
+      <img src="./assets/s67-v3-lineup.jpg" alt="Sploosh and Bubbloo bottles on pastel stands" loading="lazy"><span class="v3-lid v3-lid--sl" style="left:42.06%;top:55.56%;width:2.62%;height:4.66%" aria-hidden="true"></span>
+        <span class="v3-lid v3-lid--sr" style="left:44.42%;top:56.86%;width:2.78%;height:2.33%" aria-hidden="true"></span>
+        <span class="v3-lid v3-lid--bub" style="left:52.49%;top:59.90%;width:1.81%;height:3.05%;--lid:#50D7F5" aria-hidden="true"></span>
+        <span class="v3-lid v3-lid--bub" style="left:55.24%;top:59.90%;width:1.76%;height:3.05%;--lid:#62DFFA" aria-hidden="true"></span></div><div class="v3-band__copy">
+        <p class="v3-band__title">More to come soon</p><p class="v3-band__text">New faces are joining the gang.</p></div></div></section>
+
+
+<!-- section: s67-pick-three -->
+<link rel="stylesheet" href="./assets/s67-home3.css">
+<script src="./assets/s67-build-set.js" defer></script><section id="s67-set-set" class="s67v3 v3-set v3-pad" data-s67-set data-off="15" data-min="3" data-currency="AED">
+  <div class="v3-wrap v3-set__grid">
+    <div class="v3-set__stage" style="--stage:#E2D0F5">
+      <img src="./assets/s67-giftset-bubbly.jpg" alt="An open 6to7 Club gift box with Sploosh, the bath book and the loofah" loading="lazy">
+    </div>
+    <div class="v3-set__panel">
+      <h2>Pick three.<br />
+<span class="s67-hl">Fill the box.</span></h2><p class="v3-set__intro">Every piece you pick drops into the box. Fill all three spots and the set is 15% off.</p><ul class="v3-set__list"><li class="v3-set__row" data-k="set-b0" data-block="b0">
+            <label class="v3-set__pick">
+              <input type="checkbox" class="s67-set__cb v3-set__cb" data-k="set-b0" data-variant="1001" data-price="5900" data-name="Sploosh" checked>
+              <span class="v3-set__info">
+                <span class="v3-set__thumb" style="--tbg:#8093DC;background-image:url('./assets/s67-v3-card-sploosh.jpg')"></span>
+                <span class="v3-set__txt">
+                  <b>Sploosh</b><small>Shampoo + body wash · 300 ml</small><span>AED 59</span>
+                </span>
+              </span>
+              <span class="v3-set__check" aria-hidden="true"></span>
+            </label>
+          </li><li class="v3-set__row" data-k="set-b1" data-block="b1">
+            <label class="v3-set__pick">
+              <input type="checkbox" class="s67-set__cb v3-set__cb" data-k="set-b1" data-variant="1002" data-price="4500" data-name="Bubbloo’s bath book" checked>
+              <span class="v3-set__info">
+                <span class="v3-set__thumb" style="--tbg:#EAF7F7;background-image:url('./assets/s67-v3-card-book.jpg')"></span>
+                <span class="v3-set__txt">
+                  <b>Bubbloo’s bath book</b><small>Waterproof · 8 pages</small><span>AED 45</span>
+                </span>
+              </span>
+              <span class="v3-set__check" aria-hidden="true"></span>
+            </label>
+          </li><li class="v3-set__row" data-k="set-b2" data-block="b2">
+            <label class="v3-set__pick">
+              <input type="checkbox" class="s67-set__cb v3-set__cb" data-k="set-b2" data-variant="1003" data-price="2500" data-name="The Loofah" >
+              <span class="v3-set__info">
+                <span class="v3-set__thumb" style="--tbg:#E6F7DD;background-image:url('./assets/s67-v3-thumb-loofah.jpg')"></span>
+                <span class="v3-set__txt">
+                  <b>The Loofah</b><small>Soft scrub for little backs</small><span>AED 25</span>
+                </span>
+              </span>
+              <span class="v3-set__check" aria-hidden="true"></span>
+            </label>
+          </li></ul>
+      <div class="v3-set__total">
+        <div>
+          <span class="v3-set__sum" data-s67-set-sum></span>
+          <small data-s67-set-count></small>
+        </div><span class="v3-set__save">Save 15%</span></div>
+      <button type="button" class="v3-btn-black v3-set__add" data-s67-set-add>Add set to cart</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- section: s67-secret-whisper -->
+<link rel="stylesheet" href="./assets/s67-home3.css">
+<script src="./assets/s67-secret-collage.js" defer></script>
+<script src="./assets/s67-scribble.js" defer></script><section id="secret" class="s67v3 v3-secret v3-pad" data-s67-collage>
+  <div class="v3-wrap v3-secret__grid">
+    <div class="v3-secret__copy">
+      <h2>Psst. There’s a<br><em class="s67-scribble">secret page<img src="./assets/s67-v3-secret-underline.svg" alt="" aria-hidden="true"></em></h2><p class="v3-secret__text">Free colouring sheets, a bath-time playlist and little surprises from the gang. Pop your email in and we’ll open the door.</p><form method="post" action="/contact#S67SecretV3" id="S67SecretV3" class="v3-secret__form" accept-charset="UTF-8"><input type="hidden" name="form_id" value="S67SecretV3"><input type="hidden" name="contact[tags]" value="secret-page"><input class="v3-secret__field" type="email" name="contact[email]" required autocomplete="email" placeholder="Enter email here" aria-label="Email">
+          <button type="submit" class="v3-btn-black v3-secret__btn">Let me in</button></form></div>
+    <div class="v3-secret__art" aria-hidden="true">
+      <div class="v3-secret__kids s67-col" data-depth="0.5"><img src="./assets/s67-v3-secret-kids.jpg" alt="" loading="lazy"></div><span class="v3-secret__shh">Shh!</span><div class="v3-secret__bottle s67-col" data-depth="1.4"><img src="./assets/s67-v3-secret-sploosh.jpg" alt="" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- section: s67-footer-club -->
+<link rel="stylesheet" href="./assets/s67-home3.css">
+<script src="./assets/s67-eyes-follow.js" defer></script>
+<footer class="s67v3 v3-foot">
+  <div class="v3-foot__inner">
+    <div class="v3-foot__brand"><a href="/" class="v3-foot__logo"><img src="./assets/s67-logo.svg" alt="6to7 Club" width="641" height="517"></a><p class="v3-foot__tag">Bath-time just got<br />
+more fun.</p><svg class="v3-foot__swoosh" viewBox="0 0 176 18" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14C60 6 120 4 172 6" stroke="#C79BF7" stroke-width="7" stroke-linecap="round" fill="none"/></svg>
+    </div>
+    <span class="v3-foot__rule" aria-hidden="true"></span><nav class="v3-foot__col" aria-label="Shop">
+          <h3>Shop</h3>
+          <ul><li><a href="#">Sploosh</a></li><li><a href="#">Bubbloo’s bath book</a></li><li><a href="#">The Loofah</a></li><li><a href="#">Launch bundle</a></li><li><a href="#">All products</a></li></ul>
+        </nav><nav class="v3-foot__col" aria-label="Explore">
+          <h3>Explore</h3>
+          <ul><li><a href="#">Meet the Gang</a></li><li><a href="#">What’s inside</a></li><li><a href="#">About us</a></li><li><a href="#secret">Secret page</a></li></ul>
+        </nav><nav class="v3-foot__col" aria-label="Help">
+          <h3>Help</h3>
+          <ul><li><a href="#">My account</a></li><li><a href="#">Shipping</a></li><li><a href="#">Returns</a></li><li><a href="#">FAQ</a></li><li><a href="#">Contact</a></li></ul>
+        </nav><div class="v3-foot__club">
+      <h3>Join the Club</h3><p>New characters, bath-time ideas and early access to drops.</p><form method="post" action="/contact#S67FooterClubV3" id="S67FooterClubV3" class="v3-foot__form" accept-charset="UTF-8"><input type="hidden" name="form_id" value="S67FooterClubV3"><input type="hidden" name="contact[tags]" value="club"><input type="email" name="contact[email]" required autocomplete="email" placeholder="Enter email here" aria-label="Email">
+          <button type="submit" aria-label="Join the club"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form><div class="v3-foot__eyes" data-s67-eyes aria-hidden="true">
+        <span class="v3-eye" style="--c:#C79BF7"><i></i><i></i></span>
+        <span class="v3-eye v3-eye--sleepy" style="--c:#DCF35C"><i></i><i></i></span>
+        <span class="v3-eye" style="--c:#7EDDE6"><i></i><i></i></span>
+        <span class="v3-eye v3-eye--wink" style="--c:#FF9A1F"><i></i><i></i></span>
+        <span class="v3-eye" style="--c:#F28BA8"><i></i><i></i></span>
+      </div>
+    </div>
+  </div>
+</footer>
+<div class="s67v3 v3-foot__band" aria-hidden="true"><i style="--c:#EFEA4D"></i><i style="--c:#A82AF6"></i><i style="--c:#79CBF8"></i><i style="--c:#6FE74C"></i><i style="--c:#EC9444"></i><i style="--c:#EFEA4D"></i><i style="--c:#A82AF6"></i></div>
+
+
+  </main>
+  <script>(function(){var m=location.search.match(/[?&]y=(\d+)/);if(m)addEventListener('load',function(){document.documentElement.style.scrollBehavior='auto';scrollTo(0,+m[1]);dispatchEvent(new Event('scroll'))})})()</script>
+</body>
+</html>

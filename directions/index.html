@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pick three · box visuals</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{font-family:Poppins,sans-serif;color:#000;background:#fff;padding:56px 0 120px}
+  .wrap{width:min(1240px,92vw);margin:0 auto}
+  h1,h2{font-family:'Bricolage Grotesque',Poppins,sans-serif;font-weight:800;font-stretch:94%;letter-spacing:-.01em;text-transform:uppercase}
+  h1{font-size:52px;line-height:1}
+  .lead{font-size:17px;margin:14px 0 48px;max-width:760px}
+  .dir{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center;padding:56px 0;border-top:1px solid #E7E2EA}
+  .tag{display:inline-block;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:#000;color:#fff;border-radius:999px;padding:7px 12px;margin-bottom:14px}
+  .tag--rec{background:#6FE74C;color:#000}
+  h2{font-size:34px;line-height:1.05;margin-bottom:14px}
+  .why{font-size:16px;line-height:1.6}
+  .stage{position:relative;aspect-ratio:1/1;border-radius:28px;overflow:hidden;isolation:isolate}
+  .stage img{position:absolute;user-select:none;pointer-events:none}
+  .shadow{filter:drop-shadow(0 22px 20px rgba(40,20,80,.28))}
+
+  /* bubbles */
+  .bubbles{position:absolute;inset:0;pointer-events:none;z-index:10}
+  .bubbles i{position:absolute;left:var(--x);bottom:calc(var(--s) * -1.2);width:var(--s);height:var(--s);border-radius:50%;
+    background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 8%,transparent 16%),radial-gradient(circle at 70% 75%,rgba(255,255,255,.5) 0 5%,transparent 12%),
+    radial-gradient(circle,transparent 58%,rgba(190,240,255,.35) 70%,rgba(255,200,250,.45) 82%,rgba(255,255,255,.8) 96%,transparent 100%);
+    opacity:0;animation:rise var(--d) linear var(--delay) infinite}
+  @keyframes rise{0%{transform:translate(0,0) scale(.6);opacity:0}8%{opacity:.95}25%{transform:translate(var(--w),-25cqh) scale(.85)}50%{transform:translate(calc(var(--w) * -1),-55cqh) scale(1)}75%{transform:translate(var(--w),-82cqh)}92%{opacity:.9}100%{transform:translate(0,-112cqh) scale(1.1);opacity:0}}
+  .stage{container-type:size}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-3.5%) rotate(calc(var(--r,0deg) * -.6))}}
+
+  /* 1 · Floating unboxing */
+  .v1{background:radial-gradient(120% 90% at 50% 100%,#F3FBFA 0,#DDF1EF 60%,#CDE9E6 100%)}
+  .v1 .box{left:-2%;bottom:-9%;width:104%}
+  .v1 .p{animation:float 5s ease-in-out infinite}
+  .v1 .s{left:41%;top:5%;width:18%;--r:-4deg}
+  .v1 .b{left:9%;top:18%;width:27%;--r:-12deg;animation-delay:-1.4s}
+  .v1 .l{left:65%;top:20%;width:24%;--r:10deg;animation-delay:-2.6s}
+
+  /* 2 · Cinematic photo */
+  .v2{background:#E2D0F5}
+  .v2 .ph{inset:0;width:100%;height:100%;object-fit:cover;animation:push 16s ease-in-out infinite alternate}
+  .v2::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 80% at 50% 45%,transparent 60%,rgba(120,70,180,.18));z-index:5}
+  @keyframes push{from{transform:scale(1)}to{transform:scale(1.1) translate(-1%,-1.5%)}}
+
+  /* 3 · Top-down flat-lay */
+  .v3{background:#DEF2F0}
+  .v3 .bg{inset:0;width:100%;height:100%;object-fit:cover}
+  .v3 .b{left:28%;top:48%;width:19%;transform:rotate(8deg)}
+  .v3 .s{left:50%;top:43%;width:13%;transform:rotate(-28deg)}
+  .v3 .l{left:44%;top:62%;width:14%}
+
+  /* 4 · Colour pop */
+  .v4{background:#6FE74C}
+  .v4 .disc{position:absolute;left:50%;top:47%;width:74%;aspect-ratio:1;border-radius:50%;background:#fff;transform:translate(-50%,-50%);animation:spin 40s linear infinite}
+  .v4 .disc::before{content:"";position:absolute;inset:6%;border-radius:50%;border:3px dashed #6FE74C}
+  @keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+  .v4 .floor{position:absolute;left:18%;right:18%;bottom:15%;height:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,60,0,.35),transparent)}
+  .v4 .b{left:12%;bottom:18%;width:34%;transform:rotate(-6deg)}
+  .v4 .l{left:58%;bottom:18%;width:30%}
+  .v4 .s{left:37%;bottom:17%;width:24%;z-index:2}
+  .v4 .sticker{position:absolute;right:7%;top:8%;width:22%;aspect-ratio:1;border-radius:50%;background:#000;color:#6FE74C;display:grid;place-items:center;text-align:center;font:800 clamp(14px,2.4cqw,28px)/1 'Bricolage Grotesque',sans-serif;text-transform:uppercase;transform:rotate(12deg);animation:wob 3.4s ease-in-out infinite;z-index:11}
+  .v4 .sticker b{display:block;font-size:2em}
+  @keyframes wob{50%{transform:rotate(-4deg) scale(1.05)}}
+  .shot .ph{inset:0;width:100%;height:100%;object-fit:cover;animation:push 18s ease-in-out infinite alternate}
+  @keyframes push{from{transform:scale(1)}to{transform:scale(1.08)}}
+  @media (max-width:900px){.dir{grid-template-columns:1fr;gap:28px}h1{font-size:36px}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Pick three · photoshoot directions</h1>
+
+  <p class="lead"><b>New photoshoot directions.</b> These are brand-new AI-generated shots, not your photos. They show the mood, light and set for a real shoot. The products in them are approximations (the book cover and bottle face aren't exact), so a final version needs your real products on set.</p>
+
+  <section class="dir">
+    <div class="stage shot"><img class="ph" src="../assets/s67-dir-studio.jpg" alt=""><div class="bubbles" data-n="10"></div></div>
+    <div><span class="tag tag--rec">1 · Recommended</span><h2>Studio drop</h2><p class="why">A seamless lilac studio set: the box sits open and the three products hang in mid-air above it, as if dropping in, with crisp bubbles around them. It's clean and premium, and it says "fill the box" without any words.</p></div>
+  </section>
+
+  <section class="dir">
+    <div class="stage shot"><img class="ph" src="../assets/s67-dir-bathroom.jpg" alt=""><div class="bubbles" data-n="10"></div></div>
+    <div><span class="tag">2</span><h2>Bath-time morning</h2><p class="why">The box on the edge of a foamy bath in soft morning window light, with lilac tiles and drifting bubbles. It's warm and real, and parents can picture it in their own home.</p></div>
+  </section>
+
+  <section class="dir">
+    <div class="stage shot"><img class="ph" src="../assets/s67-dir-colour.jpg" alt=""><div class="bubbles" data-n="10"></div></div>
+    <div><span class="tag">3</span><h2>Colour block</h2><p class="why">A saturated lime-green set with the box on a glossy purple pedestal, hard sunlight and big glossy bubbles. It's bold and campaign-like, and it matches the green and purple of the page.</p></div>
+  </section>
+
+
+
+</div>
+<script>
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+  document.querySelectorAll('.bubbles').forEach(l=>{for(let i=0;i<+l.dataset.n;i++){const b=document.createElement('i'),s=12+Math.random()*44;
+    b.style.cssText=`--s:${s|0}px;--x:${(Math.random()*95).toFixed(1)}%;--d:${(8+Math.random()*8).toFixed(1)}s;--delay:-${(Math.random()*16).toFixed(1)}s;--w:${(10+Math.random()*26)|0}px`;l.appendChild(b)}});
+</script>
+</body>
+</html>
