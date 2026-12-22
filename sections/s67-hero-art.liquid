@@ -1,0 +1,39 @@
+{%- comment -%}
+  6 to 7 Club · Hero with artwork (homepage v3)
+  Full-width artwork with the headline, a short line and one button on the left.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ 's67-home3.css' | asset_url }}">
+<script src="{{ 's67-bubbles.js' | asset_url }}" defer></script>
+{%- liquid
+  if section.settings.image != blank
+    assign art = section.settings.image | image_url: width: 2400
+  else
+    assign art = 's67-v3-hero.jpg' | asset_url
+  endif
+-%}
+<section class="s67v3 v3-hero" style="--focal:{{ section.settings.focal }}">
+  <img class="v3-hero__art" src="{{ art }}" alt="{{ section.settings.image_alt | escape }}" width="1920" height="798" fetchpriority="high">
+  <div class="v3-hero__copy">
+    <h1>{{ section.settings.heading }}</h1>
+    {%- if section.settings.subheading != blank -%}<p class="v3-hero__sub">{{ section.settings.subheading }}</p>{%- endif -%}
+    {%- if section.settings.button_label != blank -%}
+      <a class="v3-hero__btn" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label }} <span aria-hidden="true">→</span></a>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "6to7 · Hero artwork",
+  "tag": "div",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Artwork (1920 × 798)" },
+    { "type": "text", "id": "image_alt", "label": "Artwork description", "default": "Two Sploosh bottles on lime and purple stands, with bubbles" },
+    { "type": "text", "id": "focal", "label": "Artwork focus point", "default": "100% 50%", "info": "Which part stays in view on narrow screens, e.g. 100% 50% keeps the right side." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The Head to Toe hero" },
+    { "type": "textarea", "id": "subheading", "label": "Line under heading", "default": "Shampoo + Body Wash\nin one bottle." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop Sploosh" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [ { "name": "6to7 · Hero artwork" } ]
+}
+{% endschema %}

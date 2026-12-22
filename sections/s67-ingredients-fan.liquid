@@ -1,0 +1,68 @@
+{%- comment -%}
+  6 to 7 Club · One ingredient, one job (Be Yours "One formula, every tone" layout)
+  The ingredient cards start as a fanned stack. As you scroll, the section pins
+  and the cards slide out until they sit next to each other in a row.
+  On phones (and with reduced motion) they're simply a swipeable row.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ 's67-base.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 's67-ingredients-fan.css' | asset_url }}">
+<script src="{{ 's67-ingredients-fan.js' | asset_url }}" defer></script>
+<script src="{{ 's67-scribble.js' | asset_url }}" defer></script>
+
+<section id="s67-ingr-{{ section.id }}" class="s67 s67-ingr" data-s67-fan style="--s67-pad-top:{{ section.settings.padding_top }}px;--s67-bg:{{ section.settings.page_bg }};--n:{{ section.blocks.size }}">
+  <div class="s67-ingr__pin">
+    <div class="s67-ingr__head">
+      <h2 class="s67-caps s67-ingr__title">{% render 's67-marked', text: section.settings.heading %}</h2>
+      {%- if section.settings.text != blank -%}<p class="s67-ingr__sub">{{ section.settings.text }}</p>{%- endif -%}
+    </div>
+    <div class="s67-ingr__stage">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          if block.settings.image != blank
+            assign tex = block.settings.image | image_url: width: 600
+          else
+            assign tex = 's67-ing-' | append: block.settings.default_texture | append: '.png' | asset_url
+          endif
+        -%}
+        <div class="s67-ing" style="--bg:{{ block.settings.bg }};--pill:{{ block.settings.pill }};--i:{{ forloop.index0 }}" data-i="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+          <b class="s67-ing__name">{{ block.settings.name }}</b>
+          <div class="s67-ing__win"><img src="{{ tex }}" alt="" loading="lazy" width="320" height="480"></div>
+          <span class="s67-ing__job">{{ block.settings.job }}</span>
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.hint != blank -%}<p class="s67-ingr__hint" aria-hidden="true">{{ section.settings.hint }}</p>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "6to7 · Ingredients fan",
+  "tag": "div",
+  "class": "s67-section",
+  "settings": [
+    { "type": "paragraph", "content": "Type [word] for a neon highlight, {word} for a circle, ~word~ for an underline." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "One ingredient, {one job}" },
+    { "type": "text", "id": "text", "label": "Line under heading", "default": "Every ingredient in Sploosh, in plain words" },
+    { "type": "text", "id": "hint", "label": "Scroll hint", "default": "Scroll to unpack the bottle" },
+    { "type": "color", "id": "page_bg", "label": "Section background", "default": "#FFFFFF" },
+    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Ingredient", "default": "Aloe vera" },
+        { "type": "text", "id": "job", "label": "Its one job", "default": "Soothes" },
+        { "type": "image_picker", "id": "image", "label": "Texture inside the bottle", "info": "Transparent PNG in the Sploosh bottle shape." },
+        { "type": "select", "id": "default_texture", "label": "Default texture", "default": "aloe", "options": [ { "value": "lather", "label": "Lather" }, { "value": "glycerin", "label": "Glycerin" }, { "value": "aloe", "label": "Aloe" }, { "value": "oat", "label": "Oat" }, { "value": "panthenol", "label": "Panthenol" } ] },
+        { "type": "color", "id": "bg", "label": "Card colour", "default": "#E2F5D6" },
+        { "type": "color", "id": "pill", "label": "Job pill colour", "default": "#4FB52B" }
+      ]
+    }
+  ],
+  "max_blocks": 6,
+  "presets": [ { "name": "6to7 · Ingredients fan" } ]
+}
+{% endschema %}

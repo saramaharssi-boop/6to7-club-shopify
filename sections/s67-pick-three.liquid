@@ -1,0 +1,112 @@
+{%- comment -%}
+  6 to 7 Club · Pick three (homepage v3)
+  Gift box photo on the left; on the right, tick the pieces, see the running total
+  and add them all with one button. Uses s67-build-set.js for the logic.
+  The % off shown is display only: create a matching automatic discount in
+  Shopify (Discounts) so checkout charges it.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ 's67-home3.css' | asset_url }}">
+<script src="{{ 's67-build-set.js' | asset_url }}" defer></script>
+{%- liquid
+  if section.settings.box_image != blank
+    assign box = section.settings.box_image | image_url: width: 1400
+  else
+    assign box = 's67-giftset-bubbly.jpg' | asset_url
+  endif
+-%}
+<section id="s67-set-{{ section.id }}" class="s67v3 v3-set v3-pad" data-s67-set data-off="{{ section.settings.discount }}" data-min="{{ section.settings.min_items }}" data-currency="{{ section.settings.currency_label }}">
+  <div class="v3-wrap v3-set__grid">
+    <div class="v3-set__stage" style="--stage:{{ section.settings.stage_bg }}">
+      <img src="{{ box }}" alt="{{ section.settings.box_alt | escape }}" loading="lazy">
+    </div>
+    <div class="v3-set__panel">
+      <h2>{% render 's67-marked', text: section.settings.heading %}</h2>
+      {%- if section.settings.text != blank -%}<p class="v3-set__intro">{{ section.settings.text }}</p>{%- endif -%}
+      <ul class="v3-set__list">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign p = block.settings.product
+            assign nm = block.settings.title
+            if nm == blank and p != blank
+              assign nm = p.title
+            endif
+            assign nm = nm | default: 'Piece'
+            assign vid = ''
+            assign cents = block.settings.placeholder_price | times: 100
+            if p != blank
+              assign vid = p.selected_or_first_available_variant.id
+              assign cents = p.price
+            endif
+            if block.settings.thumb != blank
+              assign th = block.settings.thumb | image_url: width: 240
+            elsif block.settings.default_thumb != 'none'
+              assign th = 's67-' | append: block.settings.default_thumb | asset_url
+            elsif p != blank and p.featured_image != blank
+              assign th = p.featured_image | image_url: width: 240
+            else
+              assign th = ''
+            endif
+          -%}
+          <li class="v3-set__row" data-k="{{ block.id }}" {{ block.shopify_attributes }}>
+            <label class="v3-set__pick">
+              <input type="checkbox" class="s67-set__cb v3-set__cb" data-k="{{ block.id }}" data-variant="{{ vid }}" data-price="{{ cents }}" data-name="{{ nm | escape }}" {% if block.settings.preselect %}checked{% endif %}>
+              <span class="v3-set__info">
+                <span class="v3-set__thumb" style="--tbg:{{ block.settings.thumb_bg }};{% if th != blank %}background-image:url('{{ th }}'){% endif %}"></span>
+                <span class="v3-set__txt">
+                  <b>{{ nm }}</b>
+                  {%- if block.settings.note != blank -%}<small>{{ block.settings.note }}</small>{%- endif -%}
+                  <span>{% if p != blank %}{{ p.price | money_without_trailing_zeros }}{% else %}{{ section.settings.currency_label }} {{ block.settings.placeholder_price }}{% endif %}</span>
+                </span>
+              </span>
+              <span class="v3-set__check" aria-hidden="true"></span>
+            </label>
+          </li>
+        {%- endfor -%}
+      </ul>
+      <div class="v3-set__total">
+        <div>
+          <span class="v3-set__sum" data-s67-set-sum></span>
+          <small data-s67-set-count></small>
+        </div>
+        {%- if section.settings.discount > 0 -%}<span class="v3-set__save">Save {{ section.settings.discount }}%</span>{%- endif -%}
+      </div>
+      <button type="button" class="v3-btn-black v3-set__add" data-s67-set-add>{{ section.settings.button_label }}</button>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "6to7 · Pick three",
+  "tag": "div",
+  "settings": [
+    { "type": "paragraph", "content": "Type [word] for the neon highlight." },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Pick three.\n[Fill the box.]" },
+    { "type": "textarea", "id": "text", "label": "Intro", "default": "Every piece you pick drops into the box. Fill all three spots and the set is 15% off." },
+    { "type": "range", "id": "discount", "label": "Set discount shown", "min": 0, "max": 40, "step": 1, "unit": "%", "default": 15, "info": "Also create this discount in Shopify Discounts so checkout applies it." },
+    { "type": "range", "id": "min_items", "label": "Pieces needed for the discount", "min": 2, "max": 6, "step": 1, "default": 3 },
+    { "type": "text", "id": "currency_label", "label": "Currency label", "default": "AED" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Add set to cart" },
+    { "type": "image_picker", "id": "box_image", "label": "Gift box photo" },
+    { "type": "text", "id": "box_alt", "label": "Gift box description", "default": "An open 6to7 Club gift box with Sploosh, the bath book and the loofah" },
+    { "type": "color", "id": "stage_bg", "label": "Photo panel background", "default": "#E2D0F5" }
+  ],
+  "blocks": [
+    {
+      "type": "piece",
+      "name": "Set piece",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "title", "label": "Name override" },
+        { "type": "text", "id": "note", "label": "Small line", "default": "Shampoo + body wash · 300 ml" },
+        { "type": "checkbox", "id": "preselect", "label": "Ticked to start", "default": true },
+        { "type": "image_picker", "id": "thumb", "label": "List thumbnail" },
+        { "type": "select", "id": "default_thumb", "label": "Default thumbnail", "default": "none", "options": [ { "value": "none", "label": "Use product image" }, { "value": "v3-card-sploosh.jpg", "label": "Sploosh" }, { "value": "v3-card-book.jpg", "label": "Bath book" }, { "value": "v3-thumb-loofah.jpg", "label": "Loofah" } ] },
+        { "type": "color", "id": "thumb_bg", "label": "Thumbnail background", "default": "#F2F1F4" },
+        { "type": "number", "id": "placeholder_price", "label": "Placeholder price (before a product is linked)", "default": 59 }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [ { "name": "6to7 · Pick three" } ]
+}
+{% endschema %}

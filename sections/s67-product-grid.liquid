@@ -1,0 +1,85 @@
+{%- comment -%}
+  6 to 7 Club · Product grid (homepage v3)
+  Heading, "Shop all" link and up to 4 product cards. Each card reads its title
+  and price from the linked product; the photo, background and line are set per card.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ 's67-home3.css' | asset_url }}">
+<section id="{{ section.settings.anchor | default: 'shop' }}" class="s67v3 v3-shop v3-pad">
+  <div class="v3-wrap">
+    <div class="v3-shop__head">
+      <h2 class="v3-h2">{{ section.settings.heading }}</h2>
+      {%- if section.settings.link_label != blank -%}
+        <a class="v3-shop__all" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.link_label }} →</a>
+      {%- endif -%}
+    </div>
+    <div class="v3-shop__grid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign p = block.settings.product
+          assign nm = block.settings.title
+          if nm == blank and p != blank
+            assign nm = p.title
+          endif
+          assign url = '#'
+          if p != blank
+            assign url = p.url
+          endif
+          if block.settings.image != blank
+            assign img = block.settings.image | image_url: width: 900
+          elsif block.settings.default_image != 'none'
+            assign img = 's67-v3-card-' | append: block.settings.default_image | asset_url
+          elsif p != blank and p.featured_image != blank
+            assign img = p.featured_image | image_url: width: 900
+          else
+            assign img = ''
+          endif
+          assign zoom = block.settings.zoom | divided_by: 100.0
+        -%}
+        <article class="v3-card" {{ block.shopify_attributes }}>
+          <a class="v3-card__media" href="{{ url }}" style="--bg:{{ block.settings.bg }};--fit:{{ block.settings.fit }};--zoom:{{ zoom }}" aria-label="{{ nm | escape }}">
+            {%- if img != blank -%}<img src="{{ img }}" alt="" loading="lazy">{%- endif -%}
+          </a>
+          <h3><a href="{{ url }}">{{ nm }}</a></h3>
+          {%- if block.settings.text != blank -%}<p class="v3-card__text">{{ block.settings.text }}</p>{%- endif -%}
+          <p class="v3-card__price">
+            {%- if p != blank -%}
+              {%- if p.compare_at_price > p.price -%}<s>{{ p.compare_at_price | money_without_trailing_zeros }}</s>{%- endif -%}
+              {{ p.price | money_without_trailing_zeros }}
+            {%- else -%}{{ block.settings.placeholder_price }}{%- endif -%}
+          </p>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "6to7 · Product grid",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "shop" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop Sploosh’s line" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop all" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Product card",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "title", "label": "Name override" },
+        { "type": "text", "id": "text", "label": "Short line" },
+        { "type": "image_picker", "id": "image", "label": "Card photo" },
+        { "type": "select", "id": "default_image", "label": "Default photo", "default": "none", "options": [ { "value": "none", "label": "Use product image" }, { "value": "sploosh.jpg", "label": "Sploosh" }, { "value": "book.jpg", "label": "Bath book" }, { "value": "loofah.png", "label": "Loofah" }, { "value": "bundle.jpg", "label": "Bundle" }, { "value": "sploosh-grey.jpg", "label": "Sploosh (grey)" }, { "value": "book-grey.jpg", "label": "Bath book (grey)" }, { "value": "loofah-grey.jpg", "label": "Loofah (grey)" } ] },
+        { "type": "select", "id": "fit", "label": "Photo fit", "default": "cover", "options": [ { "value": "cover", "label": "Fill the card" }, { "value": "contain", "label": "Show whole photo" } ] },
+        { "type": "range", "id": "zoom", "label": "Photo zoom", "min": 60, "max": 160, "step": 1, "unit": "%", "default": 100 },
+        { "type": "color", "id": "bg", "label": "Card background", "default": "#EEF0FB" },
+        { "type": "text", "id": "placeholder_price", "label": "Placeholder price (before a product is linked)", "default": "AED 59" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [ { "name": "6to7 · Product grid" } ]
+}
+{% endschema %}

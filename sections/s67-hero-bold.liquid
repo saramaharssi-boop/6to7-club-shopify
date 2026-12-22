@@ -1,0 +1,104 @@
+{%- comment -%}
+  6 to 7 Club · Bold hero (Be Yours layout)
+  Full-bleed photo, a big centred uppercase statement with one highlighted word,
+  a social rail down the left and a vertical "secret page" tab.
+  Heading marks: [word] = highlight, {word} = circle, ~word~ = underline.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ 's67-base.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 's67-hero-bold.css' | asset_url }}">
+<script src="{{ 's67-scribble.js' | asset_url }}" defer></script>
+
+{%- liquid
+  if section.settings.image != blank
+    assign img = section.settings.image | image_url: width: 2800
+  else
+    assign img = 's67-' | append: section.settings.default_photo | append: '.jpg' | asset_url
+  endif
+  if section.settings.image_mobile != blank
+    assign img_m = section.settings.image_mobile | image_url: width: 1400
+  else
+    assign img_m = img
+  endif
+  assign ov = section.settings.overlay | divided_by: 100.0
+-%}
+
+<section
+  id="s67-herob-{{ section.id }}"
+  class="s67 s67-herob s67-herob--{{ section.settings.align }}"
+  style="--s67-pad-top:0px;margin-top:{{ section.settings.space_above }}px;--img:url('{{ img }}');--img-m:url('{{ img_m }}');--ov:{{ ov }};--ov-c:{{ section.settings.overlay_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};--pos:{{ section.settings.focal }};--h:{{ section.settings.height }}vh;--ts:{{ section.settings.text_size | divided_by: 100.0 }};--cw:{{ section.settings.text_width }}%"
+>
+  <div class="s67-herob__bg" role="img" aria-label="{{ section.settings.image_alt | escape }}"></div>
+  <div class="s67-herob__in">
+    {%- if section.settings.eyebrow != blank -%}<p class="s67-eyebrow s67-herob__eyebrow">{{ section.settings.eyebrow }}</p>{%- endif -%}
+    {%- if section.settings.heading != blank -%}
+      <{{ section.settings.heading_tag }} class="s67-caps s67-herob__title">{% render 's67-marked', text: section.settings.heading %}</{{ section.settings.heading_tag }}>
+    {%- endif -%}
+    {%- if section.settings.subheading != blank -%}
+      <p class="s67-caps s67-herob__sub">{% render 's67-marked', text: section.settings.subheading %}</p>
+    {%- endif -%}
+    {%- if section.settings.button_label != blank -%}
+      <a class="s67-btn s67-btn--{{ section.settings.button_style }} s67-herob__btn" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label }}{% if section.settings.button_style == 'lime' %} <span class="s67-arr">→</span>{% endif %}</a>
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.show_social -%}
+    <ul class="s67-herob__social" aria-label="Follow 6 to 7 Club">
+      {%- if section.settings.instagram != blank -%}<li><a href="{{ section.settings.instagram }}" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a></li>{%- endif -%}
+      {%- if section.settings.tiktok != blank -%}<li><a href="{{ section.settings.tiktok }}" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.5 2.5 4.5 5 4.5"/></svg></a></li>{%- endif -%}
+      {%- if section.settings.spotify != blank -%}<li><a href="{{ section.settings.spotify }}" aria-label="Bath-time playlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M7.5 9.5c3-1 6.5-.7 9 .8M8 12.6c2.5-.7 5.2-.4 7.3.8M8.6 15.4c1.9-.5 3.9-.3 5.5.6"/></svg></a></li>{%- endif -%}
+    </ul>
+  {%- endif -%}
+  {%- if section.settings.tab_label != blank -%}
+    <a class="s67-sidetab" href="{{ section.settings.tab_link | default: '#' }}">{{ section.settings.tab_label }}</a>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "6to7 · Bold hero",
+  "tag": "div",
+  "class": "s67-section",
+  "settings": [
+    { "type": "header", "content": "Photo" },
+    { "type": "image_picker", "id": "image", "label": "Photo", "info": "Leave empty to use the bath-tub shoot." },
+    { "type": "select", "id": "default_photo", "label": "Default photo (when none uploaded)", "default": "hero-bath-real2", "options": [ { "value": "hero-bath-real2", "label": "Bath-tub shoot" }, { "value": "hero-duo", "label": "Sploosh duo on podiums" }, { "value": "kid-sploosh", "label": "Kid with Sploosh" } ] },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile photo (optional)" },
+    { "type": "text", "id": "image_alt", "label": "Photo description", "default": "Sploosh in a foamy mini bathtub on purple tiles, with rubber ducks" },
+    {
+      "type": "select", "id": "focal", "label": "Photo focus", "default": "70% 60%",
+      "options": [
+        { "value": "50% 50%", "label": "Centre" },
+        { "value": "70% 60%", "label": "Right" },
+        { "value": "30% 60%", "label": "Left" },
+        { "value": "100% 50%", "label": "Far right" }
+      ]
+    },
+    { "type": "color", "id": "overlay_color", "label": "Overlay colour", "default": "#2B1A45" },
+    { "type": "range", "id": "overlay", "label": "Overlay strength", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 45 },
+    { "type": "range", "id": "height", "label": "Height", "min": 50, "max": 100, "step": 5, "unit": "vh", "default": 80 },
+
+    { "type": "header", "content": "Text" },
+    { "type": "paragraph", "content": "Type [word] for a neon highlight, {word} for a hand-drawn circle, ~word~ for an underline." },
+    { "type": "text", "id": "eyebrow", "label": "Small line above" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "Hair, body,\nbubbles. Done." },
+    { "type": "textarea", "id": "subheading", "label": "Second line", "default": "One bottle that does\nthe [whole] bath." },
+    { "type": "select", "id": "align", "label": "Text position", "default": "center", "options": [ { "value": "center", "label": "Centre" }, { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" } ] },
+    { "type": "range", "id": "space_above", "label": "Space above", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "text_size", "label": "Text size", "min": 40, "max": 100, "step": 5, "unit": "%", "default": 100 },
+    { "type": "range", "id": "text_width", "label": "Text column width (left/right)", "min": 25, "max": 60, "step": 5, "unit": "%", "default": 50 },
+    { "type": "select", "id": "heading_tag", "label": "Heading level", "default": "h1", "options": [ { "value": "h1", "label": "H1 (first banner on the page)" }, { "value": "h2", "label": "H2 (any banner further down)" } ], "info": "Only one H1 per page helps search engines." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop Sploosh" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "select", "id": "button_style", "label": "Button style", "default": "ink", "options": [ { "value": "ink", "label": "Ink (same as bundle)" }, { "value": "lime", "label": "Lime pill" } ] },
+
+    { "type": "header", "content": "Side rail" },
+    { "type": "checkbox", "id": "show_social", "label": "Show social icons", "default": true },
+    { "type": "url", "id": "instagram", "label": "Instagram link", "default": "https://instagram.com" },
+    { "type": "url", "id": "tiktok", "label": "TikTok link", "default": "https://tiktok.com" },
+    { "type": "url", "id": "spotify", "label": "Playlist link" },
+    { "type": "text", "id": "tab_label", "label": "Vertical tab label", "default": "Unlock the secret page", "info": "Sticks to the left edge while scrolling." },
+    { "type": "url", "id": "tab_link", "label": "Vertical tab link" }
+  ],
+  "presets": [ { "name": "6to7 · Bold hero" } ]
+}
+{% endschema %}

@@ -1,0 +1,50 @@
+{%- comment -%}
+  Rolling-eyes overlay. On hover the printed eyes on the default Sploosh photos start to roll.
+  The coordinates match the two default photos only (s67-sploosh-real.jpg, s67-bundle-real.jpg).
+  Usage: {% render 's67-eyes', preset: 'sploosh', uid: block.id %}
+{%- endcomment -%}
+{%- liquid
+  if preset == 'bundle'
+    assign w = 1280
+    assign h = 1024
+    assign lcx = 593.8
+    assign lcy = 517.2
+    assign lr = 36
+    assign lpr = 19.5
+    assign rx = 625
+    assign ry = 502
+    assign rw = 78
+    assign rh = 37
+    assign rpr = 17.5
+    assign rpx = 635.1
+    assign rs = 49.7
+    assign la = 12.5
+  else
+    assign w = 1024
+    assign h = 1280
+    assign lcx = 447.3
+    assign lcy = 624
+    assign lr = 50
+    assign lpr = 27
+    assign rx = 491
+    assign ry = 603
+    assign rw = 109
+    assign rh = 51
+    assign rpr = 24.5
+    assign rpx = 505.2
+    assign rs = 69
+    assign la = 19
+  endif
+  assign rcy = rh | divided_by: 2.0 | plus: ry
+  assign k = uid | replace: '-', ''
+-%}
+<svg class="s67-eyes" viewBox="0 0 {{ w }} {{ h }}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <clipPath id="s67cl{{ k }}"><circle cx="{{ lcx }}" cy="{{ lcy }}" r="{{ lr }}"/></clipPath>
+    <clipPath id="s67cr{{ k }}"><rect x="{{ rx }}" y="{{ ry }}" width="{{ rw }}" height="{{ rh }}"/></clipPath>
+  </defs>
+  <circle cx="{{ lcx }}" cy="{{ lcy }}" r="{{ lr }}" fill="#FAF8FD"/>
+  <g clip-path="url(#s67cl{{ k }})"><circle class="s67-eyes__roll" style="--a:{{ la }}px" cx="{{ lcx }}" cy="{{ lcy }}" r="{{ lpr }}" fill="#151219"/></g>
+  <rect x="{{ rx }}" y="{{ ry }}" width="{{ rw }}" height="{{ rh }}" fill="#FAF8FD"/>
+  <g clip-path="url(#s67cr{{ k }})"><circle class="s67-eyes__slide" style="--s:{{ rs }}px" cx="{{ rpx }}" cy="{{ rcy }}" r="{{ rpr }}" fill="#151219"/></g>
+</svg>

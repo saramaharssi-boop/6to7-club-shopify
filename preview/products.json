@@ -1,0 +1,7 @@
+{
+  "_note": "Sample products for the local preview only. Prices are placeholders until the client confirms them.",
+  "sploosh": { "title": "Sploosh", "price": 5900, "compare_at_price": null, "available": true, "variant_id": 1001, "image": "s67-sploosh-real.jpg" },
+  "bubbloo-bath-book": { "title": "Bubbloo’s Bubble Surprise", "price": 4500, "compare_at_price": null, "available": true, "variant_id": 1002, "image": "s67-p-book-bw.jpg" },
+  "the-loofah": { "title": "The Loofah", "price": 2500, "compare_at_price": null, "available": true, "variant_id": 1003, "image": "s67-loofah-green.jpg" },
+  "launch-bundle": { "title": "The Launch Bundle", "price": 10900, "compare_at_price": 12900, "available": true, "variant_id": 1004, "image": "s67-bundle-real.jpg" }
+}

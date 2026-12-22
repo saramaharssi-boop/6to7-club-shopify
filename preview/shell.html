@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6 to 7 Club · Shopify sections preview</title>
+<style>
+  /* Stand-in for the Be Yours header + body. Only here so the preview looks like a store page. */
+  body{margin:0;background:#fff;font-family:Poppins,system-ui,sans-serif;color:#000}
+  .pv-announce{background:#7CFF3A;font-weight:600;font-size:13px;text-align:center;padding:10px 16px}
+  .pv-header{position:sticky;top:0;z-index:50;border-bottom:1px solid #E7E2EA;background:rgba(255,255,255,.95);backdrop-filter:blur(12px)}
+  .pv-nav{max-width:1240px;margin:0 auto;padding:0 24px;height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+  .pv-nav img{height:54px;width:auto}
+  .pv-menu{display:flex;gap:6px;font-weight:600;font-size:15px}
+  .pv-menu a{padding:10px 14px;border-radius:999px;color:inherit;text-decoration:none}
+  .pv-menu a:hover{background:#EEF0FB}
+  .pv-cart{position:relative;width:44px;height:44px;display:grid;place-items:center}
+  .pv-cart [data-cart-count]{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:9px;background:#70D44B;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 4px;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+  .pv-cart [data-cart-count].on{transform:scale(1)}
+  .pv-tag{position:fixed;right:14px;bottom:14px;z-index:9000;background:#2B1A45;color:#fff;font:600 12px/1.3 Poppins,system-ui,sans-serif;padding:8px 12px;border-radius:10px;opacity:.85}
+  .pv-foot{margin-top:120px;padding:48px 24px;text-align:center;font-size:14px;color:#5B4D72;border-top:1px dashed #ECE6F3}
+  @media (max-width:1020px){.pv-menu{display:none}}
+</style>
+</head>
+<body>
+  <div class="pv-announce">Sploosh is here: shampoo + body wash in one</div>
+  <header class="pv-header">
+    <div class="pv-nav">
+      <a href="/"><img src="/preview/logo.svg" alt="6 to 7 Club"></a>
+      <nav class="pv-menu"><a href="#">Shop</a><a href="#">Meet the Gang</a><a href="#">What’s inside</a><a href="#">About us</a><a href="#">FAQ</a></nav>
+      <span class="pv-cart" aria-label="Cart"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span data-cart-count>0</span></span>
+    </div>
+  </header>
+  <main>
+<!--SECTIONS-->
+  </main>
+  <script>(function(){var m=location.search.match(/[?&]y=(\d+)/);if(m)addEventListener('load',function(){document.documentElement.style.scrollBehavior='auto';scrollTo(0,+m[1]);dispatchEvent(new Event('scroll'))})})();if(!/noreload/.test(location.search))new EventSource('/__reload').onmessage=()=>location.reload()</script>
+</body>
+</html>

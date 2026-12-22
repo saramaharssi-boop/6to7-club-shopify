@@ -1,0 +1,31 @@
+/* 6 to 7 Club · Hero */
+.s67-hero__photo{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--hero-fade) var(--hero-img) right bottom/auto 100% no-repeat;height:clamp(460px,44vw,600px);display:flex;align-items:center;isolation:isolate}
+.s67-hero__photo::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(var(--hero-fade-rgb),.96) 0%,rgba(var(--hero-fade-rgb),.88) 12%,rgba(var(--hero-fade-rgb),.5) 36%,rgba(var(--hero-fade-rgb),0) 54%)}
+.s67-hero__shot{display:none}
+.s67-hero__copy{position:relative;z-index:2;padding:40px 64px;max-width:620px}
+.s67 .s67-hero__title{font-size:clamp(38px,4.3vw,62px)}
+.s67 .s67-hero__title em{font-style:normal;display:block;font-size:.5em;margin-top:10px;font-weight:700}
+.s67 .s67-hero__lead{color:var(--ink);max-width:420px;margin:18px 0 26px}
+.s67-hero__ctas{display:flex;flex-wrap:wrap;gap:12px}
+.s67 .s67-hero__meta{display:flex;gap:18px;margin:24px 0 0;padding:0;list-style:none;font-size:13px;font-weight:600}
+.s67-hero__meta li{display:flex;align-items:center;gap:8px;margin:0}
+.s67-hero__meta li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--hero-dot);box-shadow:0 0 0 2px var(--ink)}
+
+/* full-width variant */
+.s67-hero--full>.s67-wrap{max-width:none;padding:0}
+.s67-hero--full .s67-hero__photo{border-radius:0;height:clamp(520px,46vw,700px)}
+.s67-hero--full .s67-hero__copy{padding-left:max(24px,calc((100vw - 1240px)/2 + 24px))}
+
+@media (max-width:1020px){
+  .s67-hero__photo,.s67-hero--full .s67-hero__photo{height:auto;flex-direction:column;align-items:stretch;background:var(--hero-fade)}
+  .s67-hero__photo::before{display:none}
+  .s67-hero__shot{display:block;aspect-ratio:16/10;background:var(--hero-img-m) 78% center/cover no-repeat}
+  .s67-hero__copy,.s67-hero--full .s67-hero__copy{padding:36px 32px 44px;max-width:none}
+}
+@media (max-width:640px){
+  .s67.s67-hero{padding-top:16px}
+  .s67-hero__copy,.s67-hero--full .s67-hero__copy{padding:28px 22px 36px}
+  .s67-hero__shot{aspect-ratio:4/3}
+  .s67 .s67-hero__meta{flex-wrap:wrap;gap:10px 16px}
+}

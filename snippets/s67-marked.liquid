@@ -1,0 +1,26 @@
+{%- comment -%}
+  Heading text with marks the client can type in the theme editor:
+    [word]  → neon highlight box
+    {word}  → hand-drawn circle
+    ~word~  → hand-drawn underline
+  Line breaks are kept.
+  Usage: {% render 's67-marked', text: section.settings.heading %}
+{%- endcomment -%}
+{%- capture circle -%}<svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M228 8C150 2 40 10 14 40 -8 66 60 92 160 92 250 92 300 72 294 48 288 24 230 12 170 14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span>{%- endcapture -%}
+{%- capture under -%}<svg viewBox="0 0 300 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M4 14C70 6 190 4 296 9M40 26C110 20 170 19 210 22" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>{%- endcapture -%}
+{%- liquid
+  assign out = text | escape | newline_to_br
+  assign out = out | replace: '[', '<span class="s67-hl">' | replace: ']', '</span>'
+  assign out = out | replace: '{', '<span class="s67-scribble s67-scribble--circle">' | replace: '}', circle
+  assign parts = out | split: '~'
+  assign out = ''
+  for p in parts
+    assign odd = forloop.index0 | modulo: 2
+    if odd == 1
+      assign out = out | append: '<span class="s67-scribble s67-scribble--under">' | append: p | append: under | append: '</span>'
+    else
+      assign out = out | append: p
+    endif
+  endfor
+-%}
+{{- out -}}

@@ -1,0 +1,222 @@
+{%- comment -%}
+  6 to 7 Club · Shop Sploosh's line
+  A bento grid of product cards. Each card is a block linked to a real Shopify product
+  (title, price, compare-at price and add-to-cart come from the product).
+  Until a product is picked, the card shows the placeholder copy and price from its settings.
+  Card layouts: feature (tall, left), standard, and wide (spans two columns).
+  Hover effects: rolling eyes, dip (black & white → colour), swap (second photo), plus bubbles.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ 's67-base.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 's67-shop-line.css' | asset_url }}">
+<script src="{{ 's67-shop-line.js' | asset_url }}" defer></script>
+
+<section
+  id="s67-shop-{{ section.id }}"
+  class="s67 s67-shop"
+  data-s67-shop
+  data-toast="{{ section.settings.toast_text | escape }}"
+  data-cart-add-url="{{ routes.cart_add_url }}"
+  data-cart-url="{{ routes.cart_url }}"
+  style="--s67-pad-top:{{ section.settings.padding_top }}px;--s67-bg:{{ section.settings.page_bg }}"
+>
+  <div class="s67-wrap">
+    <div class="s67-head">
+      {%- if section.settings.heading != blank -%}<h2 class="s67-h s67-h2">{{ section.settings.heading }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<p class="s67-lead">{{ section.settings.text }}</p>{%- endif -%}
+    </div>
+
+    <div class="s67-shop__grid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign p = block.settings.product
+          assign layout = block.settings.layout
+          assign effect = block.settings.effect
+
+          assign title = block.settings.title
+          if title == blank and p != blank
+            assign title = p.title
+          endif
+
+          if block.settings.image != blank
+            assign img1 = block.settings.image | image_url: width: 1400
+          elsif block.settings.default_image != 'none'
+            assign img1 = 's67-' | append: block.settings.default_image | append: '.jpg' | asset_url
+          elsif p != blank and p.featured_image != blank
+            assign img1 = p.featured_image | image_url: width: 1400
+          else
+            assign img1 = ''
+          endif
+
+          assign img2 = ''
+          if block.settings.image_2 != blank
+            assign img2 = block.settings.image_2 | image_url: width: 1400
+          elsif effect == 'dip'
+            assign img2 = 's67-p-book-color.jpg' | asset_url
+          elsif effect == 'swap'
+            assign img2 = 's67-loofah-hat2.jpg' | asset_url
+          endif
+
+          if p != blank
+            assign variant = p.selected_or_first_available_variant
+            assign price = p.price | money_without_trailing_zeros
+            if p.compare_at_price > p.price
+              assign compare = p.compare_at_price | money_without_trailing_zeros
+            else
+              assign compare = ''
+            endif
+            assign url = p.url
+          else
+            assign variant = ''
+            assign price = block.settings.placeholder_price
+            assign compare = block.settings.placeholder_compare
+            assign url = '#'
+          endif
+          assign label = title | default: 'Product'
+          assign show_b = false
+          if img2 != blank
+            if effect == 'dip' or effect == 'swap'
+              assign show_b = true
+            endif
+          endif
+        -%}
+        <article
+          class="s67-card s67-card--{{ layout }}"
+          style="--card-bg:{{ block.settings.card_bg }};--art-bg:{{ block.settings.art_bg }}"
+          data-s67-card
+          data-effect="{{ effect }}"
+          {% if block.settings.bubbles %}data-bubbles{% endif %}
+          {{ block.shopify_attributes }}
+        >
+          <a class="s67-card__art{% if effect == 'dip' %} is-dip{% endif %}{% if effect == 'swap' %} is-swap{% endif %}" href="{{ url }}" aria-label="{{ label | escape }}" tabindex="-1">
+            {%- if img1 != blank -%}
+              <span class="s67-card__ph s67-card__ph--a" style="background-image:url('{{ img1 }}')">
+                {%- if effect == 'eyes_sploosh' -%}{%- render 's67-eyes', preset: 'sploosh', uid: block.id -%}{%- endif -%}
+                {%- if effect == 'eyes_bundle' -%}{%- render 's67-eyes', preset: 'bundle', uid: block.id -%}{%- endif -%}
+              </span>
+            {%- endif -%}
+            {%- if show_b -%}
+              <span class="s67-card__ph s67-card__ph--b" style="background-image:url('{{ img2 }}')"></span>
+            {%- endif -%}
+            {%- if effect == 'dip' -%}
+              <span class="s67-card__water" aria-hidden="true"><svg viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 12 Q25 2 50 12 T100 12 T150 12 T200 12 T250 12 T300 12 T350 12 T400 12 V24 H0Z" fill="rgba(0,193,222,.28)"/><path d="M0 12 Q25 2 50 12 T100 12 T150 12 T200 12 T250 12 T300 12 T350 12 T400 12" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="2.5"/></svg></span>
+            {%- endif -%}
+          </a>
+
+          <div class="s67-card__info">
+            <h3 class="s67-h s67-card__title"><a href="{{ url }}">{{ label }}</a></h3>
+            {%- if block.settings.text != blank or block.settings.hint != blank -%}
+              <p class="s67-card__sub">
+                {{- block.settings.text -}}
+                {%- if block.settings.hint != blank %} <span class="s67-card__hint" data-hint-touch="{{ block.settings.hint_touch | escape }}">{{ block.settings.hint }}</span>{%- endif -%}
+              </p>
+            {%- endif -%}
+            {%- if block.settings.gift_note != blank -%}
+              <p class="s67-card__gift">
+                <svg width="34" height="26" viewBox="0 0 34 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 4c10 0 18 4 22 16"/><path d="m18 16 6 5 4-7"/></svg>
+                {{ block.settings.gift_note }}
+              </p>
+            {%- endif -%}
+            <div class="s67-card__row">
+              <span class="s67-price">{% if compare != blank %}<s>{{ compare }}</s>{% endif %}{{ price }}</span>
+              {%- if variant != blank -%}
+                <form method="post" action="{{ routes.cart_add_url }}" data-s67-add>
+                  <input type="hidden" name="id" value="{{ variant.id }}">
+                  <input type="hidden" name="quantity" value="1">
+                  <button type="submit" class="s67-add" aria-label="Add {{ label | escape }} to cart" data-label="{{ label | escape }}" {% unless variant.available %}disabled{% endunless %}>{% if variant.available %}+{% else %}×{% endif %}</button>
+                </form>
+              {%- else -%}
+                <button type="button" class="s67-add" data-s67-placeholder data-label="{{ label | escape }}" aria-label="Add {{ label | escape }} to cart">+</button>
+              {%- endif -%}
+            </div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <div class="s67-toast" data-s67-toast role="status" aria-live="polite">
+    <span class="s67-toast__face" aria-hidden="true"><svg width="26" viewBox="0 0 130 40"><path d="M6 30 Q29 2 52 30" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M78 30 Q101 2 124 30" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg></span>
+    <span data-s67-toast-text>Added to cart</span>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "6to7 · Shop the line",
+  "tag": "div",
+  "class": "s67-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop Sploosh’s line" },
+    { "type": "textarea", "id": "text", "label": "Intro", "default": "One wash, one book, one loofah. Everything a bath needs, and nothing it doesn’t." },
+    { "type": "text", "id": "toast_text", "label": "Added-to-cart message", "default": "added. Happy eyes!", "info": "Shown after the product name." },
+    { "type": "color", "id": "page_bg", "label": "Section background", "default": "#FBF7F2" },
+    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 120 }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Product card",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product", "info": "Title, price and add-to-cart come from this product." },
+        {
+          "type": "select", "id": "layout", "label": "Card layout", "default": "standard",
+          "options": [
+            { "value": "feature", "label": "Feature (tall, first card)" },
+            { "value": "standard", "label": "Standard" },
+            { "value": "wide", "label": "Wide (two columns, photo left)" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Title override", "info": "Leave empty to use the product title." },
+        { "type": "textarea", "id": "text", "label": "Short line" },
+        { "type": "text", "id": "hint", "label": "Hover hint", "info": "Small coloured line, e.g. 'Hover to dip it.'" },
+        { "type": "text", "id": "hint_touch", "label": "Hint on touch screens", "info": "e.g. 'Tap to dip it.'" },
+        { "type": "text", "id": "gift_note", "label": "Gift note (handwritten line)" },
+
+        { "type": "header", "content": "Photo" },
+        { "type": "image_picker", "id": "image", "label": "Card photo", "info": "Overrides the default photo and the product image." },
+        {
+          "type": "select", "id": "default_image", "label": "Default photo (when no card photo)", "default": "none",
+          "options": [
+            { "value": "none", "label": "Use product image" },
+            { "value": "sploosh-real", "label": "Sploosh" },
+            { "value": "p-book-bw", "label": "Bath book (black & white)" },
+            { "value": "loofah-green", "label": "Loofah" },
+            { "value": "bundle-real", "label": "Launch bundle" }
+          ]
+        },
+        {
+          "type": "select", "id": "effect", "label": "Hover effect", "default": "none",
+          "options": [
+            { "value": "none", "label": "Zoom only" },
+            { "value": "eyes_sploosh", "label": "Rolling eyes (Sploosh photo)" },
+            { "value": "eyes_bundle", "label": "Rolling eyes (bundle photo)" },
+            { "value": "dip", "label": "Dip: water rises, colour appears" },
+            { "value": "swap", "label": "Swap to second photo" }
+          ],
+          "info": "Rolling eyes only lines up with the default Sploosh and bundle photos."
+        },
+        { "type": "image_picker", "id": "image_2", "label": "Second photo (dip / swap)" },
+        { "type": "checkbox", "id": "bubbles", "label": "Bubbles float up on hover", "default": true },
+        { "type": "color", "id": "art_bg", "label": "Photo background", "default": "#EEF0FB" },
+        { "type": "color", "id": "card_bg", "label": "Card background", "default": "#F2F1F4" },
+
+        { "type": "header", "content": "Before a product is linked" },
+        { "type": "text", "id": "placeholder_price", "label": "Placeholder price", "default": "AED 59" },
+        { "type": "text", "id": "placeholder_compare", "label": "Placeholder was-price" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "6to7 · Shop the line",
+      "blocks": [
+        { "type": "card", "settings": { "layout": "feature", "title": "Sploosh", "text": "The head-to-toe hero. One pump does hair and body.", "default_image": "sploosh-real", "effect": "eyes_sploosh", "art_bg": "#8093DC", "placeholder_price": "AED 59" } },
+        { "type": "card", "settings": { "layout": "standard", "title": "Bubbloo’s Bubble Surprise", "text": "Black and white, until it gets wet.", "hint": "Hover to dip it.", "hint_touch": "Tap to dip it.", "default_image": "p-book-bw", "effect": "dip", "art_bg": "#EAF7F7", "placeholder_price": "AED 45" } },
+        { "type": "card", "settings": { "layout": "standard", "title": "The Loofah", "text": "Soft scrub for little backs", "default_image": "loofah-green", "effect": "swap", "art_bg": "#E6F7DD", "placeholder_price": "AED 25" } },
+        { "type": "card", "settings": { "layout": "wide", "title": "The Launch Bundle", "text": "Sploosh + bath book + loofah. Gift-ready, and cheaper together.", "gift_note": "free peeking-eyes stickers", "default_image": "bundle-real", "effect": "eyes_bundle", "art_bg": "#CDEFC0", "placeholder_price": "AED 109", "placeholder_compare": "AED 129" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

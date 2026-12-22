@@ -1,0 +1,186 @@
+{%- comment -%}
+  6 to 7 Club · Product cards with spec rows (Be Yours "New arrivals" layout)
+  Each card is a block linked to a product. Tags, price and add-to-cart come from the product.
+  The spec rows (label ···· icon value) are block settings so the copy stays editable.
+  Hover: second photo or rolling eyes, plus an "Add to cart" bar that slides up.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ 's67-base.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 's67-shop-line.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 's67-product-specs.css' | asset_url }}">
+<script src="{{ 's67-shop-line.js' | asset_url }}" defer></script>
+<script src="{{ 's67-scribble.js' | asset_url }}" defer></script>
+
+<section
+  id="s67-specs-{{ section.id }}"
+  class="s67 s67-specs"
+  data-s67-shop
+  data-toast="{{ section.settings.toast_text | escape }}"
+  style="--s67-pad-top:{{ section.settings.padding_top }}px;--s67-bg:{{ section.settings.page_bg }};--cols:{{ section.settings.columns }}"
+>
+  <div class="s67-wrap">
+    <div class="s67-specs__head">
+      <h2 class="s67-caps s67-specs__title">{% render 's67-marked', text: section.settings.heading %}</h2>
+      {%- if section.settings.link_label != blank -%}
+        <a class="s67-specs__all" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.link_label }} <span aria-hidden="true">→</span></a>
+      {%- endif -%}
+    </div>
+
+    <div class="s67-specs__grid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign p = block.settings.product
+          assign effect = block.settings.effect
+          assign title = block.settings.title
+          if title == blank and p != blank
+            assign title = p.title
+          endif
+          assign label = title | default: 'Product'
+
+          assign img1 = ''
+          if block.settings.image != blank
+            assign img1 = block.settings.image | image_url: width: 1200
+          elsif block.settings.default_image != 'none'
+            assign img1 = 's67-' | append: block.settings.default_image | append: '.jpg' | asset_url
+          elsif p != blank and p.featured_image != blank
+            assign img1 = p.featured_image | image_url: width: 1200
+          endif
+          assign img2 = ''
+          if block.settings.image_2 != blank
+            assign img2 = block.settings.image_2 | image_url: width: 1200
+          elsif block.settings.default_image_2 != 'none'
+            assign img2 = 's67-' | append: block.settings.default_image_2 | append: '.jpg' | asset_url
+          endif
+
+          assign compare = ''
+          assign pct = ''
+          assign variant = ''
+          assign url = '#'
+          if p != blank
+            assign variant = p.selected_or_first_available_variant
+            assign price = p.price | money_without_trailing_zeros
+            if p.compare_at_price > p.price
+              assign compare = p.compare_at_price | money_without_trailing_zeros
+              assign pct = p.compare_at_price | minus: p.price | times: 100.0 | divided_by: p.compare_at_price | round
+            endif
+            assign url = p.url
+          else
+            assign price = block.settings.placeholder_price
+            assign compare = block.settings.placeholder_compare
+            assign pct = block.settings.placeholder_off
+          endif
+        -%}
+        <article class="s67-spec-card" data-s67-card data-effect="{{ effect }}" {% if block.settings.bubbles %}data-bubbles{% endif %} style="--art-bg:{{ block.settings.art_bg }}" {{ block.shopify_attributes }}>
+          <div class="s67-spec-card__media">
+            <a class="s67-card__art{% if img2 != blank %} has-alt{% endif %}" href="{{ url }}" aria-label="{{ label | escape }}" tabindex="-1">
+              {%- if img1 != blank -%}
+                <span class="s67-card__ph s67-card__ph--a" style="background-image:url('{{ img1 }}')">
+                  {%- if effect == 'eyes_sploosh' -%}{%- render 's67-eyes', preset: 'sploosh', uid: block.id -%}{%- endif -%}
+                  {%- if effect == 'eyes_bundle' -%}{%- render 's67-eyes', preset: 'bundle', uid: block.id -%}{%- endif -%}
+                </span>
+              {%- endif -%}
+              {%- if img2 != blank -%}<span class="s67-card__ph s67-card__ph--b" style="background-image:url('{{ img2 }}')"></span>{%- endif -%}
+            </a>
+            <div class="s67-spec-card__tags">
+              {%- if block.settings.tag != blank -%}<span class="s67-tag s67-tag--{{ block.settings.tag_style }}">{{ block.settings.tag }}</span>{%- endif -%}
+              {%- if compare != blank and pct != blank -%}<span class="s67-tag s67-tag--sale">−{{ pct }}%</span>{%- endif -%}
+            </div>
+            {%- if variant != blank -%}
+              <form method="post" action="{{ routes.cart_add_url }}" data-s67-add class="s67-spec-card__quick">
+                <input type="hidden" name="id" value="{{ variant.id }}">
+                <input type="hidden" name="quantity" value="1">
+                <button type="submit" class="s67-quick" data-label="{{ label | escape }}" {% unless variant.available %}disabled{% endunless %}>{% if variant.available %}Add to cart{% else %}Sold out{% endif %}</button>
+              </form>
+            {%- else -%}
+              <div class="s67-spec-card__quick"><button type="button" class="s67-quick" data-s67-placeholder data-label="{{ label | escape }}">Add to cart</button></div>
+            {%- endif -%}
+          </div>
+
+          <h3 class="s67-spec-card__title"><a href="{{ url }}">{{ label }}</a></h3>
+          <p class="s67-spec-card__price">
+            {%- if compare != blank -%}<s>{{ compare }}</s> <span class="is-sale">{{ price }}</span>{%- else -%}{{ price }}{%- endif -%}
+          </p>
+
+          <dl class="s67-spec-card__specs">
+            {%- for i in (1..4) -%}
+              {%- assign lk = 'spec_' | append: i | append: '_label' -%}
+              {%- assign vk = 'spec_' | append: i | append: '_value' -%}
+              {%- assign ik = 'spec_' | append: i | append: '_icon' -%}
+              {%- if block.settings[vk] != blank -%}
+                <div class="s67-spec">
+                  <dt>{{ block.settings[lk] }}</dt>
+                  <span class="s67-spec__dots" aria-hidden="true"></span>
+                  <dd><span class="s67-spec__ic" aria-hidden="true">{%- render 's67-spec-icon', icon: block.settings[ik] -%}</span>{{ block.settings[vk] }}</dd>
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </dl>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <div class="s67-toast" data-s67-toast role="status" aria-live="polite">
+    <span class="s67-toast__face" aria-hidden="true"><svg width="26" viewBox="0 0 130 40"><path d="M6 30 Q29 2 52 30" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/><path d="M78 30 Q101 2 124 30" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg></span>
+    <span data-s67-toast-text>Added to cart</span>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "6to7 · Product specs",
+  "tag": "div",
+  "class": "s67-section",
+  "settings": [
+    { "type": "paragraph", "content": "Type [word] for a neon highlight, {word} for a circle, ~word~ for an underline." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop Sploosh’s ~line~" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop all" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "range", "id": "columns", "label": "Cards per row (desktop)", "min": 2, "max": 4, "step": 1, "default": 4 },
+    { "type": "text", "id": "toast_text", "label": "Added-to-cart message", "default": "added. Happy eyes!" },
+    { "type": "color", "id": "page_bg", "label": "Section background", "default": "#FFFFFF" },
+    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 112 }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Product card",
+      "settings": [
+        { "type": "product", "id": "product", "label": "Product" },
+        { "type": "text", "id": "title", "label": "Title override" },
+        { "type": "text", "id": "tag", "label": "Tag", "default": "Just dropped" },
+        { "type": "select", "id": "tag_style", "label": "Tag style", "default": "neon", "options": [ { "value": "neon", "label": "Neon" }, { "value": "ink", "label": "Ink" }, { "value": "outline", "label": "Outline" }, { "value": "pink", "label": "Pink" } ] },
+
+        { "type": "header", "content": "Photos" },
+        { "type": "image_picker", "id": "image", "label": "Photo" },
+        { "type": "select", "id": "default_image", "label": "Default photo", "default": "none", "options": [ { "value": "none", "label": "Use product image" }, { "value": "sploosh-real", "label": "Sploosh" }, { "value": "p-book-bw", "label": "Bath book (black & white)" }, { "value": "p-book-color", "label": "Bath book (colour)" }, { "value": "loofah-green", "label": "Loofah" }, { "value": "loofah-hat2", "label": "Loofah on Sploosh" }, { "value": "bundle-real", "label": "Launch bundle" } ] },
+        { "type": "image_picker", "id": "image_2", "label": "Hover photo" },
+        { "type": "select", "id": "default_image_2", "label": "Default hover photo", "default": "none", "options": [ { "value": "none", "label": "None" }, { "value": "p-book-color", "label": "Bath book (colour)" }, { "value": "loofah-hat2", "label": "Loofah on Sploosh" }, { "value": "loofah-on-sploosh-real", "label": "Loofah on Sploosh (studio)" } ] },
+        { "type": "select", "id": "effect", "label": "Hover effect", "default": "none", "options": [ { "value": "none", "label": "Zoom / hover photo" }, { "value": "eyes_sploosh", "label": "Rolling eyes (Sploosh photo)" }, { "value": "eyes_bundle", "label": "Rolling eyes (bundle photo)" } ] },
+        { "type": "checkbox", "id": "bubbles", "label": "Bubbles on hover", "default": true },
+        { "type": "color", "id": "art_bg", "label": "Photo background", "default": "#F2F1F4" },
+
+        { "type": "header", "content": "Spec rows" },
+        { "type": "text", "id": "spec_1_label", "label": "Row 1 label", "default": "Does" },
+        { "type": "text", "id": "spec_1_value", "label": "Row 1 value" },
+        { "type": "select", "id": "spec_1_icon", "label": "Row 1 icon", "default": "drop", "options": [ { "value": "drop", "label": "Drop" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "leaf", "label": "Leaf" }, { "value": "clock", "label": "Clock" }, { "value": "smile", "label": "Smile" }, { "value": "gift", "label": "Gift" }, { "value": "book", "label": "Book" } ] },
+        { "type": "text", "id": "spec_2_label", "label": "Row 2 label", "default": "Best for" },
+        { "type": "text", "id": "spec_2_value", "label": "Row 2 value" },
+        { "type": "select", "id": "spec_2_icon", "label": "Row 2 icon", "default": "sparkle", "options": [ { "value": "drop", "label": "Drop" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "leaf", "label": "Leaf" }, { "value": "clock", "label": "Clock" }, { "value": "smile", "label": "Smile" }, { "value": "gift", "label": "Gift" }, { "value": "book", "label": "Book" } ] },
+        { "type": "text", "id": "spec_3_label", "label": "Row 3 label", "default": "Scent" },
+        { "type": "text", "id": "spec_3_value", "label": "Row 3 value" },
+        { "type": "select", "id": "spec_3_icon", "label": "Row 3 icon", "default": "leaf", "options": [ { "value": "drop", "label": "Drop" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "leaf", "label": "Leaf" }, { "value": "clock", "label": "Clock" }, { "value": "smile", "label": "Smile" }, { "value": "gift", "label": "Gift" }, { "value": "book", "label": "Book" } ] },
+        { "type": "text", "id": "spec_4_label", "label": "Row 4 label", "default": "Size" },
+        { "type": "text", "id": "spec_4_value", "label": "Row 4 value" },
+        { "type": "select", "id": "spec_4_icon", "label": "Row 4 icon", "default": "clock", "options": [ { "value": "drop", "label": "Drop" }, { "value": "sparkle", "label": "Sparkle" }, { "value": "leaf", "label": "Leaf" }, { "value": "clock", "label": "Clock" }, { "value": "smile", "label": "Smile" }, { "value": "gift", "label": "Gift" }, { "value": "book", "label": "Book" } ] },
+
+        { "type": "header", "content": "Before a product is linked" },
+        { "type": "text", "id": "placeholder_price", "label": "Placeholder price", "default": "AED 59" },
+        { "type": "text", "id": "placeholder_compare", "label": "Placeholder was-price" },
+        { "type": "text", "id": "placeholder_off", "label": "Placeholder % off" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [ { "name": "6to7 · Product specs" } ]
+}
+{% endschema %}

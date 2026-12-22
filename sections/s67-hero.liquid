@@ -1,0 +1,110 @@
+{%- comment -%}
+  6 to 7 Club · Hero
+  Photo banner with copy on the left. The fade colour sits behind the copy
+  so the text stays readable over the photo. On tablet/mobile the photo
+  stacks above the copy.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ 's67-base.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 's67-hero.css' | asset_url }}">
+
+{%- liquid
+  if section.settings.image != blank
+    assign img_desktop = section.settings.image | image_url: width: 2400
+  else
+    assign img_desktop = 's67-hero-bath-real2.jpg' | asset_url
+  endif
+  if section.settings.image_mobile != blank
+    assign img_mobile = section.settings.image_mobile | image_url: width: 1400
+  else
+    assign img_mobile = img_desktop
+  endif
+-%}
+
+<section
+  id="s67-hero-{{ section.id }}"
+  class="s67 s67-hero{% if section.settings.full_width %} s67-hero--full{% endif %}"
+  style="--s67-pad-top:{{ section.settings.padding_top }}px;--s67-bg:{{ section.settings.page_bg }};--hero-fade:{{ section.settings.fade_color }};--hero-fade-rgb:{{ section.settings.fade_color | color_to_rgb | remove: 'rgb(' | remove: ')' }};--hero-img:url('{{ img_desktop }}');--hero-img-m:url('{{ img_mobile }}');--hero-dot:{{ section.settings.dot_color }}"
+>
+  <div class="s67-wrap">
+    <div class="s67-hero__photo" role="img" aria-label="{{ section.settings.image_alt | escape }}">
+      <span class="s67-hero__shot" aria-hidden="true"></span>
+      <div class="s67-hero__copy">
+        {%- if section.settings.heading != blank -%}
+          <h1 class="s67-h s67-hero__title">
+            {{- section.settings.heading | newline_to_br -}}
+            {%- if section.settings.subheading != blank -%}<em>{{ section.settings.subheading }}</em>{%- endif -%}
+          </h1>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <p class="s67-lead s67-hero__lead">{{ section.settings.text }}</p>
+        {%- endif -%}
+        <div class="s67-hero__ctas">
+          {%- if section.settings.button_1_label != blank -%}
+            <a class="s67-btn s67-btn--lime" href="{{ section.settings.button_1_link | default: routes.all_products_collection_url }}">{{ section.settings.button_1_label }} <span class="s67-arr">→</span></a>
+          {%- endif -%}
+          {%- if section.settings.button_2_label != blank -%}
+            <a class="s67-btn s67-btn--sec" href="{{ section.settings.button_2_link | default: '#' }}">{{ section.settings.button_2_label }}</a>
+          {%- endif -%}
+        </div>
+        {%- if section.blocks.size > 0 -%}
+          <ul class="s67-hero__meta">
+            {%- for block in section.blocks -%}
+              <li {{ block.shopify_attributes }}>{{ block.settings.text }}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "6to7 · Hero",
+  "tag": "div",
+  "class": "s67-section",
+  "settings": [
+    { "type": "header", "content": "Photo" },
+    { "type": "image_picker", "id": "image", "label": "Desktop photo", "info": "Landscape. The subject should sit on the right half. Leave empty to use the bath-tub shoot." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile photo (optional)" },
+    { "type": "text", "id": "image_alt", "label": "Photo description (for screen readers)", "default": "Sploosh bottle sitting in a foamy mini bathtub on purple tiles, with rubber ducks around it" },
+    { "type": "color", "id": "fade_color", "label": "Fade behind text", "default": "#BDB6EE" },
+    { "type": "checkbox", "id": "full_width", "label": "Full-width (edge to edge)", "default": false },
+
+    { "type": "header", "content": "Text" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "info": "Press enter for a new line.", "default": "Hair, body,\nbubbles. Done." },
+    { "type": "text", "id": "subheading", "label": "Sub-heading", "default": "One bottle, top to toe." },
+    { "type": "textarea", "id": "text", "label": "Paragraph", "default": "Shampoo and body wash in one, fragrance free, for bath times that don’t need a pep talk. Repeat if mud was involved." },
+
+    { "type": "header", "content": "Buttons" },
+    { "type": "text", "id": "button_1_label", "label": "Main button label", "default": "Shop Sploosh" },
+    { "type": "url", "id": "button_1_link", "label": "Main button link" },
+    { "type": "text", "id": "button_2_label", "label": "Second button label", "default": "Meet the gang" },
+    { "type": "url", "id": "button_2_link", "label": "Second button link" },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "color", "id": "dot_color", "label": "Fact dot colour", "default": "#70D44B" },
+    { "type": "color", "id": "page_bg", "label": "Section background", "default": "#FBF7F2" },
+    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 120, "step": 4, "unit": "px", "default": 28 }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Fact",
+      "limit": 4,
+      "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Fragrance free" } ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "6to7 · Hero",
+      "blocks": [
+        { "type": "fact", "settings": { "text": "Fragrance free" } },
+        { "type": "fact", "settings": { "text": "300 ml" } },
+        { "type": "fact", "settings": { "text": "Ships across the UAE" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

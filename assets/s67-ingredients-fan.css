@@ -1,0 +1,19 @@
+/* 6 to 7 Club · Ingredients fan: stacked → side by side on scroll */
+.s67-ingr{--cw:clamp(150px,14.5vw,208px);--gap:22px}
+.s67-ingr.is-pinned{height:200vh}
+.s67-ingr__pin{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,4vh,56px)}
+.s67-ingr.is-pinned .s67-ingr__pin{position:sticky;top:0;height:100vh;padding:40px 0}
+.s67-ingr__head{text-align:center;padding:0 24px}
+.s67 .s67-ingr__title{font-size:clamp(36px,5vw,76px)}
+.s67 .s67-ingr__sub{font-family:Poppins,sans-serif;font-weight:600;font-size:clamp(17px,1.6vw,22px);color:var(--ink-2);margin-top:20px;letter-spacing:.01em}
+.s67-ingr__stage{position:relative;width:100%;height:calc(var(--cw) * 1.62 + 30px)}
+.s67-ing{position:absolute;left:50%;top:0;width:var(--cw);margin-left:calc(var(--cw) / -2);background:var(--bg);border-radius:18px;padding:18px 12px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;transform-origin:50% 90%;will-change:transform;box-shadow:0 1px 0 rgba(43,26,69,.06),0 18px 30px -18px rgba(43,26,69,.35)}
+.s67 .s67-ing__name{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px;color:var(--ink);opacity:var(--txt,1);transition:opacity .2s}
+.s67-ing__win{width:84%;aspect-ratio:160/240}
+.s67-ing__win img{width:100%;height:100%;object-fit:contain}
+.s67 .s67-ing__job{font-family:Fredoka,sans-serif;font-weight:700;font-size:15px;color:#fff;background:var(--pill);padding:6px 16px;border-radius:999px;margin-top:-20px;position:relative;box-shadow:0 4px 0 rgba(43,26,69,.15);opacity:var(--txt,1);transition:opacity .2s}
+.s67-ingr__hint{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);opacity:var(--hint,1);transition:opacity .3s}
+/* static row (phones / reduced motion / before JS) */
+.s67-ingr:not(.is-pinned) .s67-ingr__stage{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;height:auto;padding:12px 24px 24px;justify-content:safe center}
+.s67-ingr:not(.is-pinned) .s67-ing{position:relative;left:auto;margin:0;flex:none;scroll-snap-align:center}
+.s67-ingr:not(.is-pinned) .s67-ingr__hint{display:none}

@@ -1,0 +1,7 @@
+{
+  "name": "6to7-club-shopify",
+  "private": true,
+  "type": "module",
+  "scripts": { "preview": "node preview/server.mjs" },
+  "dependencies": { "liquidjs": "^10.31.0" }
+}

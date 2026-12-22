@@ -1,0 +1,49 @@
+{%- comment -%}
+  6 to 7 Club · Why 6 to 7 (homepage v3)
+  Centered heading and up to 4 character faces, each with a label and one line.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ 's67-home3.css' | asset_url }}">
+<section class="s67v3 v3-why v3-pad">
+  <h2 class="v3-h2">{{ section.settings.heading }}</h2>
+  <div class="v3-wrap v3-why__row">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        if block.settings.icon != blank
+          assign ic = block.settings.icon | image_url: width: 700
+        else
+          assign ic = 's67-v3-why-' | append: block.settings.default_icon | append: '.svg' | asset_url
+        endif
+      -%}
+      <div class="v3-why__item" {{ block.shopify_attributes }}>
+        <img src="{{ ic }}" alt="" width="330" height="312" loading="lazy">
+        <div>
+          <h3>{{ block.settings.label }}</h3>
+          {%- if block.settings.text != blank -%}<p>{{ block.settings.text }}</p>{%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "6to7 · Why faces",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Why 6 to 7, though?" }
+  ],
+  "blocks": [
+    {
+      "type": "face",
+      "name": "Face",
+      "settings": [
+        { "type": "image_picker", "id": "icon", "label": "Face illustration" },
+        { "type": "select", "id": "default_icon", "label": "Default face", "default": "fragrance", "options": [ { "value": "fragrance", "label": "Perfume bottle (fragrance free)" }, { "value": "hairbody", "label": "Bubbles (hair + body)" }, { "value": "ingredient", "label": "Leaf (ingredients)" }, { "value": "uae", "label": "Parcel (delivery)" } ] },
+        { "type": "text", "id": "label", "label": "Label", "default": "Fragrance free" },
+        { "type": "text", "id": "text", "label": "Line", "default": "No added scent." }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [ { "name": "6to7 · Why faces" } ]
+}
+{% endschema %}

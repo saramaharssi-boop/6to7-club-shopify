@@ -1,0 +1,59 @@
+{%- comment -%}
+  6 to 7 Club · Full-width image band (homepage v3)
+  One wide photo cropped to a fixed band, with an optional wavy white bottom edge.
+  Size and crop are in Figma terms: band height at 1920 wide, photo width and offset.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ 's67-home3.css' | asset_url }}">
+<script src="{{ 's67-bubbles.js' | asset_url }}" defer></script>
+{%- liquid
+  if section.settings.image != blank
+    assign img = section.settings.image | image_url: width: 2600
+  else
+    assign img = 's67-v3-' | append: section.settings.default_image | append: '.jpg' | asset_url
+  endif
+-%}
+<section class="s67v3 v3-band{% if section.settings.wave %} v3-band--wave{% endif %}{% if section.settings.heading != blank or section.settings.blink %} v3-band--fixed{% endif %}" style="--bg:{{ section.settings.bg }};--h:{{ section.settings.height }};--w:{{ section.settings.photo_width }}%;--x:{{ section.settings.offset_x }}%;--y:{{ section.settings.offset_y }}%;--mobile-focal:{{ section.settings.mobile_focal }}">
+  <div class="v3-band__frame">
+    <div class="v3-band__photo">
+      <img src="{{ img }}" alt="{{ section.settings.alt | escape }}" loading="lazy">
+      {%- if section.settings.blink and section.settings.image == blank and section.settings.default_image == 'lineup' -%}
+        {%- comment -%} Eyelids over the bottle faces in the default line-up photo (positions are % of the photo). {%- endcomment -%}
+        <span class="v3-lid v3-lid--sl" style="left:42.06%;top:55.56%;width:2.62%;height:4.66%" aria-hidden="true"></span>
+        <span class="v3-lid v3-lid--sr" style="left:44.42%;top:56.86%;width:2.78%;height:2.33%" aria-hidden="true"></span>
+        <span class="v3-lid v3-lid--bub" style="left:52.49%;top:59.90%;width:1.81%;height:3.05%;--lid:#50D7F5" aria-hidden="true"></span>
+        <span class="v3-lid v3-lid--bub" style="left:55.24%;top:59.90%;width:1.76%;height:3.05%;--lid:#62DFFA" aria-hidden="true"></span>
+      {%- endif -%}
+    </div>
+    {%- if section.settings.heading != blank -%}
+      <div class="v3-band__copy">
+        <p class="v3-band__title">{{ section.settings.heading }}</p>
+        {%- if section.settings.text != blank -%}<p class="v3-band__text">{{ section.settings.text }}</p>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+  {%- if section.settings.wave -%}
+    <img class="v3-band__wave" src="{{ 's67-v3-wave.svg' | asset_url }}" alt="" aria-hidden="true">
+  {%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "6to7 · Image band",
+  "tag": "div",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Photo" },
+    { "type": "select", "id": "default_image", "label": "Default photo", "default": "kid", "options": [ { "value": "kid", "label": "Kid winking with Sploosh" }, { "value": "lineup", "label": "Bottle line-up" } ] },
+    { "type": "text", "id": "alt", "label": "Photo description", "default": "A child winking and hugging a bottle of Sploosh" },
+    { "type": "range", "id": "height", "label": "Band height (at 1920 wide)", "min": 300, "max": 1200, "step": 2, "unit": "px", "default": 788 },
+    { "type": "range", "id": "photo_width", "label": "Photo width", "min": 100, "max": 160, "step": 0.1, "unit": "%", "default": 100 },
+    { "type": "range", "id": "offset_x", "label": "Photo left offset", "min": -60, "max": 0, "step": 0.1, "unit": "%", "default": 0 },
+    { "type": "range", "id": "offset_y", "label": "Photo top offset", "min": -60, "max": 0, "step": 0.1, "unit": "%", "default": -11.2 },
+    { "type": "text", "id": "mobile_focal", "label": "Mobile focus point", "default": "50% 30%" },
+    { "type": "text", "id": "heading", "label": "Heading on the photo" },
+    { "type": "text", "id": "text", "label": "Line under the heading" },
+    { "type": "checkbox", "id": "blink", "label": "Blinking eyes (default line-up photo)", "default": false },
+    { "type": "checkbox", "id": "wave", "label": "Wavy bottom edge", "default": true },
+    { "type": "color", "id": "bg", "label": "Background behind photo", "default": "#BDB6EE" }
+  ],
+  "presets": [ { "name": "6to7 · Image band" } ]
+}
+{% endschema %}

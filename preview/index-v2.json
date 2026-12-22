@@ -1,0 +1,315 @@
+{
+  "sections": {
+    "hero": {
+      "type": "s67-hero-bold",
+      "settings": {
+        "default_photo": "hero-duo",
+        "focal": "100% 50%",
+        "overlay": 0,
+        "align": "left",
+        "heading": "The head-to-toe\n[hero].",
+        "subheading": "Shampoo + body wash\nin one bottle.",
+        "button_link": "#shop",
+        "tab_link": "#secret",
+        "text_size": 75,
+        "text_width": 50
+      }
+    },
+    "shop": {
+      "type": "s67-product-specs",
+      "blocks": {
+        "c1": {
+          "type": "card",
+          "settings": {
+            "product": "sploosh",
+            "tag": "Just dropped",
+            "tag_style": "neon",
+            "default_image": "sploosh-real",
+            "effect": "eyes_sploosh",
+            "art_bg": "#8093DC",
+            "spec_1_label": "Does",
+            "spec_1_value": "Hair + body",
+            "spec_1_icon": "drop",
+            "spec_2_label": "Scent",
+            "spec_2_value": "Fragrance free",
+            "spec_2_icon": "leaf",
+            "spec_3_label": "Size",
+            "spec_3_value": "300 ml",
+            "spec_3_icon": "sparkle",
+            "spec_4_label": "Face",
+            "spec_4_value": "Side-eye",
+            "spec_4_icon": "smile"
+          }
+        },
+        "c2": {
+          "type": "card",
+          "settings": {
+            "product": "bubbloo-bath-book",
+            "title": "Bubbloo’s Bubble Surprise",
+            "tag": "Colour changing",
+            "tag_style": "ink",
+            "default_image": "p-book-bw",
+            "default_image_2": "p-book-color",
+            "art_bg": "#EAF7F7",
+            "spec_1_label": "Does",
+            "spec_1_value": "Colours in water",
+            "spec_1_icon": "drop",
+            "spec_2_label": "Made of",
+            "spec_2_value": "Waterproof pages",
+            "spec_2_icon": "book",
+            "spec_3_label": "Pages",
+            "spec_3_value": "8",
+            "spec_3_icon": "sparkle"
+          }
+        },
+        "c3": {
+          "type": "card",
+          "settings": {
+            "product": "the-loofah",
+            "tag": "Bath buddy",
+            "tag_style": "outline",
+            "default_image": "loofah-green",
+            "default_image_2": "loofah-hat2",
+            "art_bg": "#E6F7DD",
+            "spec_1_label": "Does",
+            "spec_1_value": "Soft scrub",
+            "spec_1_icon": "sparkle",
+            "spec_2_label": "Best for",
+            "spec_2_value": "Little backs",
+            "spec_2_icon": "smile",
+            "spec_3_label": "Colour",
+            "spec_3_value": "Lime",
+            "spec_3_icon": "leaf"
+          }
+        },
+        "c4": {
+          "type": "card",
+          "settings": {
+            "product": "launch-bundle",
+            "tag": "Gift ready",
+            "tag_style": "pink",
+            "default_image": "bundle-real",
+            "effect": "eyes_bundle",
+            "art_bg": "#CDEFC0",
+            "spec_1_label": "Inside",
+            "spec_1_value": "Wash + book + loofah",
+            "spec_1_icon": "gift",
+            "spec_2_label": "Bonus",
+            "spec_2_value": "Eye stickers",
+            "spec_2_icon": "smile",
+            "spec_3_label": "Best for",
+            "spec_3_value": "Gifting",
+            "spec_3_icon": "sparkle"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {}
+    },
+    "promise": {
+      "type": "s67-promise",
+      "blocks": {
+        "p1": {
+          "type": "promise",
+          "settings": {
+            "icon": "nose",
+            "color": "#FCD3DB",
+            "title": "Fragrance free",
+            "text": "No added scent. Made for little noses."
+          }
+        },
+        "p2": {
+          "type": "promise",
+          "settings": {
+            "icon": "bottle",
+            "color": "#D4DAF6",
+            "title": "Hair + body",
+            "text": "One pump does the whole bath, top to toe."
+          }
+        },
+        "p3": {
+          "type": "promise",
+          "settings": {
+            "icon": "leaf",
+            "color": "#C9F7A8",
+            "title": "Every ingredient explained",
+            "text": "Each one listed in plain words, with the job it does."
+          }
+        },
+        "p4": {
+          "type": "promise",
+          "settings": {
+            "icon": "truck",
+            "color": "#FFE3B8",
+            "title": "Across the UAE",
+            "text": "Delivered to your door, wherever bath time happens."
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4"
+      ],
+      "settings": {}
+    },
+    "ingredients": {
+      "type": "s67-ingredients-fan",
+      "blocks": {
+        "i1": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Gentle cleansers",
+            "job": "Cleans",
+            "default_texture": "lather",
+            "bg": "#E4E6FA",
+            "pill": "#8093DC"
+          }
+        },
+        "i2": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Glycerin",
+            "job": "Moisturises",
+            "default_texture": "glycerin",
+            "bg": "#D9F2F1",
+            "pill": "#00A9C2"
+          }
+        },
+        "i3": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Aloe vera",
+            "job": "Soothes",
+            "default_texture": "aloe",
+            "bg": "#E2F5D6",
+            "pill": "#4FB52B"
+          }
+        },
+        "i4": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Oat extract",
+            "job": "Calms",
+            "default_texture": "oat",
+            "bg": "#F6EBDD",
+            "pill": "#E0873A"
+          }
+        },
+        "i5": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Panthenol",
+            "job": "Softens",
+            "default_texture": "panthenol",
+            "bg": "#FBE3E8",
+            "pill": "#D9658C"
+          }
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5"
+      ],
+      "settings": {}
+    },
+    "set": {
+      "type": "s67-build-set",
+      "blocks": {
+        "s1": {
+          "type": "piece",
+          "settings": {
+            "product": "sploosh",
+            "note": "Shampoo + body wash · 300 ml",
+            "spot": "a",
+            "default_cutout": "real-sploosh",
+            "default_thumb": "sploosh-real",
+            "thumb_bg": "#8093DC"
+          }
+        },
+        "s2": {
+          "type": "piece",
+          "settings": {
+            "product": "bubbloo-bath-book",
+            "title": "Bubbloo’s bath book",
+            "note": "Waterproof · 8 pages",
+            "spot": "b",
+            "default_cutout": "c-book",
+            "default_thumb": "p-book-color",
+            "thumb_bg": "#EAF7F7"
+          }
+        },
+        "s3": {
+          "type": "piece",
+          "settings": {
+            "product": "the-loofah",
+            "note": "Soft scrub for little backs",
+            "spot": "c",
+            "default_cutout": "c-loofah",
+            "default_thumb": "loofah-green",
+            "thumb_bg": "#E6F7DD",
+            "preselect": false
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {}
+    },
+    "secret": {
+      "type": "s67-secret-collage",
+      "settings": {}
+    },
+    "footer": {
+      "type": "s67-footer",
+      "settings": {
+        "menu_3": "help",
+        "show_edge": false
+      }
+    },
+    "banner": {
+      "type": "s67-hero-bold",
+      "settings": {
+        "heading_tag": "h2",
+        "height": 75,
+        "show_social": false,
+        "tab_label": "",
+        "button_link": "#shop",
+        "default_photo": "kid-sploosh",
+        "focal": "50% 30%",
+        "align": "left",
+        "text_size": 55,
+        "text_width": 34,
+        "overlay": 0,
+        "heading": "",
+        "subheading": "",
+        "button_label": "",
+        "eyebrow": "",
+        "image_alt": "A child winking and hugging a bottle of Sploosh",
+        "space_above": 112
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "shop",
+    "banner",
+    "promise",
+    "ingredients",
+    "set",
+    "secret",
+    "footer"
+  ]
+}

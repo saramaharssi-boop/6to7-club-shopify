@@ -1,0 +1,8 @@
+{
+  "main-menu": { "title": "Shop", "links": [
+    { "title": "Sploosh", "url": "#" }, { "title": "Bubbloo’s bath book", "url": "#" }, { "title": "The Loofah", "url": "#" }, { "title": "Launch bundle", "url": "#" }, { "title": "All products", "url": "#" } ] },
+  "footer": { "title": "Explore", "links": [
+    { "title": "Meet the Gang", "url": "#" }, { "title": "What’s inside", "url": "#" }, { "title": "About us", "url": "#" }, { "title": "Secret page", "url": "#secret" } ] },
+  "help": { "title": "Help", "links": [
+    { "title": "My account", "url": "#" }, { "title": "Shipping", "url": "#" }, { "title": "Returns", "url": "#" }, { "title": "FAQ", "url": "#" }, { "title": "Contact", "url": "#" } ] }
+}

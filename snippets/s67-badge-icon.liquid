@@ -1,0 +1,19 @@
+{%- comment -%}
+  Badge centre icons, drawn on a 140×140 canvas.
+  Usage: {% render 's67-badge-icon', icon: 'duck' %}
+{%- endcomment -%}
+{%- assign i = '#2B1A45' -%}
+{%- case icon -%}
+  {%- when 'flower' -%}
+    <g stroke="{{ i }}" stroke-width="3" fill="#FCEDF0" stroke-linejoin="round"><ellipse cx="70" cy="56" rx="8" ry="12" transform="rotate(0 70 70)"/><ellipse cx="70" cy="56" rx="8" ry="12" transform="rotate(72 70 70)"/><ellipse cx="70" cy="56" rx="8" ry="12" transform="rotate(144 70 70)"/><ellipse cx="70" cy="56" rx="8" ry="12" transform="rotate(216 70 70)"/><ellipse cx="70" cy="56" rx="8" ry="12" transform="rotate(288 70 70)"/><circle cx="70" cy="70" r="7" fill="#FFDD00"/></g><path d="M50 90 90 50" stroke="{{ i }}" stroke-width="4" stroke-linecap="round"/>
+  {%- when 'bottle' -%}
+    <g stroke="{{ i }}" stroke-width="3" stroke-linejoin="round"><path d="M64 40h18v5h-10v6h-8z" fill="#70D44B"/><rect x="58" y="50" width="24" height="10" rx="3" fill="#70D44B"/><rect x="52" y="58" width="36" height="42" rx="14" fill="#C9D0F2"/></g><circle cx="63" cy="74" r="5" fill="#fff" stroke="{{ i }}" stroke-width="2"/><circle cx="61" cy="74" r="2.6" fill="{{ i }}"/><rect x="70" y="71" width="12" height="6" fill="#fff" stroke="{{ i }}" stroke-width="2"/><path d="M60 86q10 6 20 0" fill="none" stroke="{{ i }}" stroke-width="2.5" stroke-linecap="round"/>
+  {%- when 'leaf' -%}
+    <path d="M52 92c0-26 14-40 38-42 0 26-14 40-38 42z" fill="#DDF3D3" stroke="{{ i }}" stroke-width="3" stroke-linejoin="round"/><path d="M52 92 78 64" stroke="{{ i }}" stroke-width="3" stroke-linecap="round"/><circle cx="72" cy="78" r="1.8" fill="{{ i }}"/><circle cx="80" cy="70" r="1.8" fill="{{ i }}"/>
+  {%- when 'duck' -%}
+    <g stroke="{{ i }}" stroke-width="3" stroke-linejoin="round"><path d="M50 82c0 10 10 14 22 14s22-4 22-14c0-6-4-10-10-10h-6c4-4 4-12-2-16-7-5-16 0-16 8 0 4 2 6 4 8h-4c-6 0-10 4-10 10z" fill="#FFF3A6"/><path d="M76 66l9-2-8 6" fill="#FF9015"/></g><circle cx="68" cy="62" r="2.2" fill="{{ i }}"/>
+  {%- when 'box' -%}
+    <g stroke="{{ i }}" stroke-width="3" stroke-linejoin="round"><path d="M48 60l22-10 22 10v26l-22 10-22-10z" fill="#FFE6C9"/><path d="M48 60l22 10 22-10M70 70v26" fill="none"/></g><circle cx="56" cy="76" r="4" fill="#fff" stroke="{{ i }}" stroke-width="2"/><circle cx="64" cy="80" r="4" fill="#fff" stroke="{{ i }}" stroke-width="2"/><circle cx="57" cy="77" r="1.8" fill="{{ i }}"/><circle cx="65" cy="81" r="1.8" fill="{{ i }}"/>
+  {%- else -%}
+    <circle cx="58" cy="70" r="11" fill="#fff" stroke="{{ i }}" stroke-width="3"/><circle cx="82" cy="70" r="11" fill="#fff" stroke="{{ i }}" stroke-width="3"/><circle cx="61" cy="66" r="5" fill="{{ i }}"/><circle cx="85" cy="66" r="5" fill="{{ i }}"/><path d="M60 88q10 6 20 0" fill="none" stroke="{{ i }}" stroke-width="3" stroke-linecap="round"/>
+{%- endcase -%}

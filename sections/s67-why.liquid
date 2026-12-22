@@ -1,0 +1,91 @@
+{%- comment -%}
+  6 to 7 Club · Why Sploosh (seal badges)
+  Each badge is a block: top arc text, bottom arc text, centre icon and accent colour.
+  The ring text is live SVG, so it can be edited in the theme editor. The ring spins on hover.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ 's67-base.css' | asset_url }}">
+<link rel="stylesheet" href="{{ 's67-why.css' | asset_url }}">
+
+<section
+  id="s67-why-{{ section.id }}"
+  class="s67 s67-why"
+  style="--s67-pad-top:{{ section.settings.padding_top }}px;--s67-bg:{{ section.settings.page_bg }}"
+>
+  <div class="s67-wrap">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="s67-h s67-why__title">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    <ul class="s67-why__badges">
+      {%- for block in section.blocks -%}
+        {%- assign c = block.settings.color -%}
+        {%- assign uid = block.id | replace: '-', '' -%}
+        <li class="s67-badge" role="img" aria-label="{{ block.settings.top | escape }} {{ block.settings.bottom | escape }}" {{ block.shopify_attributes }}>
+          <svg viewBox="0 0 140 140" aria-hidden="true">
+            <defs>
+              <path id="s67t{{ uid }}" d="M21 70a49 49 0 0 1 98 0"/>
+              <path id="s67b{{ uid }}" d="M12 70a58 58 0 0 0 116 0"/>
+            </defs>
+            <circle cx="70" cy="70" r="67" fill="#fff" stroke="#2B1A45" stroke-width="2.5"/>
+            <circle cx="70" cy="70" r="40" fill="none" stroke="{{ c }}" stroke-width="2" stroke-dasharray="3 5" opacity=".9"/>
+            <g class="s67-badge__ring">
+              <text class="s67-badge__txt"><textPath href="#s67t{{ uid }}" startOffset="50%" text-anchor="middle">{{ block.settings.top | upcase }}</textPath></text>
+              <text class="s67-badge__txt"><textPath href="#s67b{{ uid }}" startOffset="50%" text-anchor="middle">{{ block.settings.bottom | upcase }}</textPath></text>
+              <circle cx="16.5" cy="70" r="2.8" fill="{{ c }}"/>
+              <circle cx="123.5" cy="70" r="2.8" fill="{{ c }}"/>
+            </g>
+            <g class="s67-badge__ic">{%- render 's67-badge-icon', icon: block.settings.icon -%}</g>
+          </svg>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "6to7 · Why badges",
+  "tag": "div",
+  "class": "s67-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Why Sploosh, though?" },
+    { "type": "color", "id": "page_bg", "label": "Section background", "default": "#FBF7F2" },
+    { "type": "range", "id": "padding_top", "label": "Space above", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 120 }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Badge",
+      "settings": [
+        { "type": "text", "id": "top", "label": "Top text", "info": "Keep it short, about 16 characters.", "default": "FRAGRANCE FREE" },
+        { "type": "text", "id": "bottom", "label": "Bottom text", "default": "FOR LITTLE NOSES" },
+        {
+          "type": "select", "id": "icon", "label": "Icon", "default": "flower",
+          "options": [
+            { "value": "flower", "label": "Flower (no scent)" },
+            { "value": "bottle", "label": "Sploosh bottle" },
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "duck", "label": "Rubber duck" },
+            { "value": "box", "label": "Delivery box" },
+            { "value": "eyes", "label": "Happy eyes" }
+          ]
+        },
+        { "type": "color", "id": "color", "label": "Accent colour", "default": "#E88697" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "6to7 · Why badges",
+      "blocks": [
+        { "type": "badge", "settings": { "top": "FRAGRANCE FREE", "bottom": "FOR LITTLE NOSES", "icon": "flower", "color": "#E88697" } },
+        { "type": "badge", "settings": { "top": "HAIR + BODY", "bottom": "ONE PUMP", "icon": "bottle", "color": "#8093DC" } },
+        { "type": "badge", "settings": { "top": "EVERY INGREDIENT", "bottom": "EXPLAINED", "icon": "leaf", "color": "#70D44B" } },
+        { "type": "badge", "settings": { "top": "BATH TIME", "bottom": "MADE FUN", "icon": "duck", "color": "#FFDD00" } },
+        { "type": "badge", "settings": { "top": "DELIVERED", "bottom": "ACROSS THE UAE", "icon": "box", "color": "#FF9015" } },
+        { "type": "badge", "settings": { "top": "FACES", "bottom": "NOT FUSS", "icon": "eyes", "color": "#00C1DE" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

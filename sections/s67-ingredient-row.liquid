@@ -1,0 +1,55 @@
+{%- comment -%}
+  6 to 7 Club · One ingredient, one job (homepage v3)
+  A row of up to 5 pastel cards: ingredient name, bottle-shaped photo, a job pill.
+  On desktop the cards start as a fanned stack; the section pins while you scroll
+  and they slide out into the row (s67-ingredients-fan.js). Phones get a swipe row.
+{%- endcomment -%}
+<link rel="stylesheet" href="{{ 's67-home3.css' | asset_url }}">
+<script src="{{ 's67-ingredients-fan.js' | asset_url }}" defer></script>
+<section id="{{ section.settings.anchor | default: 'inside' }}" class="s67v3 v3-ing v3-pad" data-s67-fan>
+  <div class="v3-ing__pin">
+  <h2 class="v3-h2">{{ section.settings.heading }}</h2>
+  <div class="v3-wrap v3-ing__row">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        if block.settings.image != blank
+          assign img = block.settings.image | image_url: width: 480
+        else
+          assign img = 's67-v3-ing-' | append: block.settings.default_image | append: '.png' | asset_url
+        endif
+      -%}
+      <div class="v3-ing__card s67-ing" style="--bg:{{ block.settings.bg }};--pill:{{ block.settings.pill }}" {{ block.shopify_attributes }}>
+        <p class="v3-ing__name">{{ block.settings.name }}</p>
+        <img src="{{ img }}" alt="{{ block.settings.name | escape }}" width="224" height="336" loading="lazy">
+        <span class="v3-ing__pill">{{ block.settings.job }}</span>
+      </div>
+    {%- endfor -%}
+  </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "6to7 · Ingredient row",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Anchor id", "default": "inside" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "One ingredient, one job" }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Ingredient", "default": "Aloe vera" },
+        { "type": "text", "id": "job", "label": "Its job", "default": "Soothes" },
+        { "type": "image_picker", "id": "image", "label": "Photo (2:3, transparent PNG)" },
+        { "type": "select", "id": "default_image", "label": "Default photo", "default": "aloe", "options": [ { "value": "cleansers", "label": "Foam" }, { "value": "glycerin", "label": "Glycerin" }, { "value": "aloe", "label": "Aloe" }, { "value": "oat", "label": "Oats" }, { "value": "panthenol", "label": "Cream" } ] },
+        { "type": "color", "id": "bg", "label": "Card colour", "default": "#E2F5D6" },
+        { "type": "color", "id": "pill", "label": "Pill colour", "default": "#4FB52B" }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "presets": [ { "name": "6to7 · Ingredient row" } ]
+}
+{% endschema %}

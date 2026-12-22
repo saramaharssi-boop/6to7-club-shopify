@@ -1,0 +1,39 @@
+{
+  "sections": {
+    "hero": {
+      "type": "s67-hero",
+      "blocks": {
+        "f1": { "type": "fact", "settings": { "text": "Fragrance free" } },
+        "f2": { "type": "fact", "settings": { "text": "300 ml" } },
+        "f3": { "type": "fact", "settings": { "text": "Ships across the UAE" } }
+      },
+      "block_order": ["f1", "f2", "f3"],
+      "settings": { "button_1_link": "#shop", "button_2_link": "#" }
+    },
+    "why": {
+      "type": "s67-why",
+      "blocks": {
+        "b1": { "type": "badge", "settings": { "top": "FRAGRANCE FREE", "bottom": "FOR LITTLE NOSES", "icon": "flower", "color": "#E88697" } },
+        "b2": { "type": "badge", "settings": { "top": "HAIR + BODY", "bottom": "ONE PUMP", "icon": "bottle", "color": "#8093DC" } },
+        "b3": { "type": "badge", "settings": { "top": "EVERY INGREDIENT", "bottom": "EXPLAINED", "icon": "leaf", "color": "#70D44B" } },
+        "b4": { "type": "badge", "settings": { "top": "BATH TIME", "bottom": "MADE FUN", "icon": "duck", "color": "#FFDD00" } },
+        "b5": { "type": "badge", "settings": { "top": "DELIVERED", "bottom": "ACROSS THE UAE", "icon": "box", "color": "#FF9015" } },
+        "b6": { "type": "badge", "settings": { "top": "FACES", "bottom": "NOT FUSS", "icon": "eyes", "color": "#00C1DE" } }
+      },
+      "block_order": ["b1", "b2", "b3", "b4", "b5", "b6"],
+      "settings": {}
+    },
+    "shop": {
+      "type": "s67-shop-line",
+      "blocks": {
+        "c1": { "type": "card", "settings": { "product": "sploosh", "layout": "feature", "text": "The head-to-toe hero. One pump does hair and body.", "default_image": "sploosh-real", "effect": "eyes_sploosh", "art_bg": "#8093DC" } },
+        "c2": { "type": "card", "settings": { "product": "bubbloo-bath-book", "layout": "standard", "title": "Bubbloo’s Bubble Surprise", "text": "Black and white, until it gets wet.", "hint": "Hover to dip it.", "hint_touch": "Tap to dip it.", "default_image": "p-book-bw", "effect": "dip", "art_bg": "#EAF7F7" } },
+        "c3": { "type": "card", "settings": { "product": "the-loofah", "layout": "standard", "text": "Soft scrub for little backs", "default_image": "loofah-green", "effect": "swap", "art_bg": "#E6F7DD" } },
+        "c4": { "type": "card", "settings": { "product": "launch-bundle", "layout": "wide", "text": "Sploosh + bath book + loofah. Gift-ready, and cheaper together.", "gift_note": "free peeking-eyes stickers", "default_image": "bundle-real", "effect": "eyes_bundle", "art_bg": "#CDEFC0" } }
+      },
+      "block_order": ["c1", "c2", "c3", "c4"],
+      "settings": {}
+    }
+  },
+  "order": ["hero", "why", "shop"]
+}

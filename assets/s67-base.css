@@ -1,0 +1,64 @@
+/* 6 to 7 Club: shared tokens for every s67-* section.
+   Everything is scoped under .s67 so it never fights the Be Yours theme CSS. */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Fredoka:wght@500;600;700&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap');
+
+:where(.s67){
+  --ink:#2B1A45; --ink-2:#5B4D72; --cream:#FBF7F2; --paper:#FFFFFF; --line:#ECE6F3;
+  --yellow:#FFDD00; --magenta:#C028B9; --cyan:#00C1DE; --lime:#70D44B; --orange:#FF9015; --grape:#9E28B5;
+  --pink:#E88697; --peach:#EE907B; --mint:#99D9D9; --peri:#8093DC; --aqua:#6BDAD5; --sky:#8DC6E8;
+  --peri-10:#EEF0FB; --card:#F2F1F4;
+  --r-lg:24px; --r-md:16px;
+  --s67-gap:var(--s67-pad-top,120px);
+  --max:1240px;
+  font-family:Poppins,system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--s67-bg,var(--cream));
+  -webkit-font-smoothing:antialiased;
+  padding-top:var(--s67-pad-top,120px);
+  padding-bottom:var(--s67-pad-bottom,0px);
+}
+:where(.s67) *,:where(.s67) *::before,:where(.s67) *::after{box-sizing:border-box}
+:where(.s67) h1,.s67 h2,.s67 h3,.s67 p{margin:0;padding:0}
+:where(.s67) img,.s67 svg{display:block;max-width:none}
+:where(.s67) a{color:inherit;text-decoration:none}
+:where(.s67) button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;margin:0;letter-spacing:normal;text-transform:none;min-height:0}
+:where(.s67-wrap){max-width:var(--max);margin:0 auto;padding:0 24px}
+:where(.s67) .s67-h{font-family:'Bricolage Grotesque',Poppins,sans-serif;font-weight:800;font-stretch:94%;letter-spacing:-.008em;line-height:1;color:var(--ink);text-transform:none}
+:where(.s67) .s67-h2{font-size:clamp(32px,4.4vw,56px)}
+:where(.s67) .s67-lead{font-size:clamp(16px,1.4vw,19px);line-height:1.55;color:var(--ink-2)}
+
+/* buttons */
+:where(.s67) .s67-btn{display:inline-flex;align-items:center;gap:10px;font-family:Poppins,sans-serif;font-weight:700;font-size:16px;line-height:1.2;padding:16px 26px;border-radius:999px;transition:transform .2s cubic-bezier(.3,1.6,.5,1),box-shadow .2s;color:var(--ink)}
+:where(.s67) .s67-btn:hover{transform:translateY(-2px) rotate(-1deg)}
+:where(.s67) .s67-btn--lime{background:var(--lime);box-shadow:0 4px 0 var(--ink)}
+:where(.s67) .s67-btn--lime:hover{box-shadow:0 6px 0 var(--ink)}
+:where(.s67) .s67-btn--sec{background:#fff;box-shadow:inset 0 0 0 2px var(--ink),0 4px 0 var(--ink)}
+:where(.s67) .s67-btn--sec:hover{box-shadow:inset 0 0 0 2px var(--ink),0 6px 0 var(--ink)}
+:where(.s67) .s67-btn .s67-arr{transition:transform .2s}
+:where(.s67) .s67-btn:hover .s67-arr{transform:translateX(4px)}
+
+/* section heading block */
+:where(.s67-head){display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;margin-bottom:44px}
+:where(.s67-head .s67-lead){max-width:520px}
+
+@media (max-width:640px){
+  :where(.s67){padding-top:calc(var(--s67-pad-top,120px) * .66)}
+  :where(.s67-wrap){padding:0 16px}
+}
+@media (prefers-reduced-motion:reduce){:where(.s67) *{animation:none!important;transition:none!important}}
+
+/* ---- Be Yours-style type, in 6 to 7 colours (used by the v2 sections) ---- */
+:where(.s67) .s67-caps{font-family:'Bricolage Grotesque',Poppins,sans-serif;font-weight:800;font-stretch:92%;text-transform:uppercase;letter-spacing:-.005em;line-height:.95;color:var(--ink)}
+:where(.s67) .s67-eyebrow{font-family:Poppins,sans-serif;font-size:13px;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);margin:0 0 18px}
+/* highlighted word: neon box fading to the right */
+:where(.s67) .s67-hl{display:inline-block;padding:0 .12em;margin:0 -.04em;color:inherit;background:linear-gradient(90deg,var(--hl,#70D44B) 0%,var(--hl-2,#C9F7A8) 70%,rgba(201,247,168,0) 100%)}
+/* hand-drawn circle / underline around a word */
+:where(.s67) .s67-scribble{position:relative;display:inline-block;white-space:nowrap}
+:where(.s67) .s67-scribble>svg{position:absolute;pointer-events:none;overflow:visible;color:var(--scrib,#70D44B)}
+:where(.s67) .s67-scribble--circle>svg{left:-6%;top:-22%;width:112%;height:150%}
+:where(.s67) .s67-scribble--under>svg{left:0;bottom:-.32em;width:100%;height:.45em}
+:where(.s67) .s67-scribble path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.6,0,.2,1) .2s}
+:where(.s67) .s67-scribble.is-drawn path{stroke-dashoffset:0}
+/* solid ink button with neon label */
+:where(.s67) .s67-btn--ink{background:var(--ink);color:var(--lime);border-radius:0;font-weight:800;font-size:15px;letter-spacing:.2em;text-transform:uppercase;padding:22px 48px;justify-content:center}
+:where(.s67) .s67-btn--ink:hover{transform:none;background:#3A2560}

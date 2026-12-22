@@ -1,0 +1,273 @@
+{
+  "sections": {
+    "hero": {
+      "type": "s67-hero-art",
+      "settings": {
+        "button_link": "#shop"
+      }
+    },
+    "shop": {
+      "type": "s67-product-grid",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "card",
+          "settings": {
+            "product": "sploosh",
+            "default_image": "sploosh.jpg",
+            "bg": "#8093DC",
+            "text": "The head-to-toe hero. One pump does hair and body.",
+            "fit": "cover",
+            "zoom": 100
+          }
+        },
+        "b1": {
+          "type": "card",
+          "settings": {
+            "product": "bubbloo-bath-book",
+            "default_image": "book.jpg",
+            "bg": "#EAF7F7",
+            "text": "Black and white, until it gets wet.",
+            "fit": "contain",
+            "zoom": 124
+          }
+        },
+        "b2": {
+          "type": "card",
+          "settings": {
+            "product": "the-loofah",
+            "default_image": "loofah.png",
+            "bg": "#E6F7DD",
+            "text": "Soft scrub for little backs",
+            "fit": "cover",
+            "zoom": 89
+          }
+        },
+        "b3": {
+          "type": "card",
+          "settings": {
+            "product": "launch-bundle",
+            "default_image": "bundle.jpg",
+            "bg": "#E6F7DD",
+            "text": "Soft scrub for little backs",
+            "fit": "cover",
+            "zoom": 100
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "kid": {
+      "type": "s67-image-band",
+      "settings": {
+        "default_image": "kid",
+        "height": 788,
+        "photo_width": 100,
+        "offset_x": 0,
+        "offset_y": -11.2,
+        "wave": true,
+        "mobile_focal": "50% 30%"
+      }
+    },
+    "why": {
+      "type": "s67-why-faces",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "face",
+          "settings": {
+            "default_icon": "fragrance",
+            "label": "Fragrance free",
+            "text": "No added scent."
+          }
+        },
+        "b1": {
+          "type": "face",
+          "settings": {
+            "default_icon": "hairbody",
+            "label": "Hair + body",
+            "text": "One pump does both."
+          }
+        },
+        "b2": {
+          "type": "face",
+          "settings": {
+            "default_icon": "ingredient",
+            "label": "Every ingredient explained",
+            "text": "One pump does both."
+          }
+        },
+        "b3": {
+          "type": "face",
+          "settings": {
+            "default_icon": "uae",
+            "label": "Across the UAE",
+            "text": "Delivered to your door."
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3"
+      ]
+    },
+    "divider": {
+      "type": "s67-divider",
+      "settings": {}
+    },
+    "ingredients": {
+      "type": "s67-ingredient-row",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Gentle cleansers",
+            "job": "Cleans",
+            "default_image": "cleansers",
+            "bg": "#E4E6FA",
+            "pill": "#8093DC"
+          }
+        },
+        "b1": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Glycerin",
+            "job": "Moisturises",
+            "default_image": "glycerin",
+            "bg": "#D9F2F1",
+            "pill": "#00A9C2"
+          }
+        },
+        "b2": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Aloe vera",
+            "job": "Soothes",
+            "default_image": "aloe",
+            "bg": "#E2F5D6",
+            "pill": "#4FB52B"
+          }
+        },
+        "b3": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Oat extract",
+            "job": "Calms",
+            "default_image": "oat",
+            "bg": "#F6EBDD",
+            "pill": "#E0873A"
+          }
+        },
+        "b4": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Panthenol",
+            "job": "Softens",
+            "default_image": "panthenol",
+            "bg": "#FBE3E8",
+            "pill": "#D9658C"
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "lineup": {
+      "type": "s67-image-band",
+      "settings": {
+        "default_image": "lineup",
+        "alt": "Sploosh and Bubbloo bottles on pastel stands",
+        "height": 900,
+        "photo_width": 115.2,
+        "offset_x": -7.6,
+        "offset_y": -32.8,
+        "wave": false,
+        "mobile_focal": "50% 60%",
+        "blink": true,
+        "heading": "More to come soon",
+        "text": "New faces are joining the gang."
+      }
+    },
+    "set": {
+      "type": "s67-pick-three",
+      "settings": {},
+      "blocks": {
+        "b0": {
+          "type": "piece",
+          "settings": {
+            "product": "sploosh",
+            "note": "Shampoo + body wash · 300 ml",
+            "default_thumb": "v3-card-sploosh.jpg",
+            "thumb_bg": "#8093DC",
+            "preselect": true
+          }
+        },
+        "b1": {
+          "type": "piece",
+          "settings": {
+            "product": "bubbloo-bath-book",
+            "note": "Waterproof · 8 pages",
+            "default_thumb": "v3-card-book.jpg",
+            "thumb_bg": "#EAF7F7",
+            "preselect": true,
+            "title": "Bubbloo’s bath book"
+          }
+        },
+        "b2": {
+          "type": "piece",
+          "settings": {
+            "product": "the-loofah",
+            "note": "Soft scrub for little backs",
+            "default_thumb": "v3-thumb-loofah.jpg",
+            "thumb_bg": "#E6F7DD",
+            "preselect": false
+          }
+        }
+      },
+      "block_order": [
+        "b0",
+        "b1",
+        "b2"
+      ]
+    },
+    "secret": {
+      "type": "s67-secret-whisper",
+      "settings": {}
+    },
+    "footer": {
+      "type": "s67-footer-club",
+      "settings": {
+        "menu_3": "help",
+        "instagram": "#",
+        "tiktok": "#",
+        "youtube": "#",
+        "facebook": "#"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "shop",
+    "kid",
+    "why",
+    "divider",
+    "ingredients",
+    "lineup",
+    "set",
+    "secret",
+    "footer"
+  ]
+}
